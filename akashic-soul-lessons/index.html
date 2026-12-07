@@ -782,12 +782,12 @@ var REVIEWS = [
       btn.disabled = true; btn.firstChild.textContent = 'Sending...';
       fetch('https://formsubmit.co/ajax/' + TO_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) {
-          if (!res.ok || String(d.success) === 'false') throw new Error('fail');
+          if (!res.ok || String(d.success) === 'false') throw new Error(d.message || ('status ' + res.status));
           state.unlocked = true; save();
           var slot = $('leadSlot'); slot.outerHTML = unlockedHTML();
         }); })
-        .catch(function () {
-          err.innerHTML = 'That didn’t send. Please try again, or email me at <span class="email">luana@luanaspirits.com</span>.';
+        .catch(function (e) {
+          err.innerHTML = 'That didn’t send. Please try again, or email me at <span class="email">luana@luanaspirits.com</span>.' + (e && e.message && e.message !== 'fail' ? '<br><small style="opacity:.7">(' + esc(e.message) + ')</small>' : '');
           btn.disabled = false; btn.firstChild.textContent = 'Send Luana my result 💜';
         });
     });
