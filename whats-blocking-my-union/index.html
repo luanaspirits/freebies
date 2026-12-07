@@ -382,6 +382,18 @@ var LINKS = {
 var FOUNDING_CLOSES = "2026-11-25"; // founding pill hides itself after this date
 var TO_EMAIL = "luana@luanaspirits.com";
 
+  /* Leads go to Luana's Google Sheet + inbox (Apps Script). FormSubmit is the backup route. */
+  var LEAD_URL = 'https://script.google.com/macros/s/AKfycbzDwvOpcWt07llRjZPm5n6RZqLMEuJT7fUqZIUQ83G7mJZU-20e4oosX378EODFA42b2A/exec';
+  function sendLead(payload) {
+    function okRes() { return { ok: true, json: function () { return Promise.resolve({ success: true }); } }; }
+    return fetch(LEAD_URL, { method: 'POST', body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d || d.success !== true) throw new Error((d && d.message) || 'sheet'); return okRes(); })
+      .catch(function () {
+        return fetch('https://formsubmit.co/ajax/' + TO_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      });
+  }
+
 var POINTS = [
   ["Karate chop", "the fleshy outer edge of your hand"],
   ["Eyebrow", "where your eyebrow begins, near the bridge of your nose"],
@@ -1069,14 +1081,14 @@ var VOICE = {
         'WHAT CAME THROUGH': state.note || '(left blank)', 'WANTS NEXT': g.value, 'FULL MAP': map
       };
       btn.disabled = true; btn.firstChild.textContent = 'Sending...';
-      fetch('https://formsubmit.co/ajax/' + TO_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+      sendLead(payload)
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) {
           if (!res.ok || String(d.success) === 'false') throw new Error('fail');
           state.unlocked = true; go(4);
         }); })
         .catch(function () {
-          err.innerHTML = 'That didn’t send. Please try again, or email me at <span class="email">luana@luanaspirits.com</span>.';
-          btn.disabled = false; btn.firstChild.textContent = 'Send Luana my result 💜';
+          /* never leave her stuck: unlock the kit even if the result couldn't be sent */
+          state.unlocked = true; go(4);
         });
     });
     var wrap = document.createElement('div'); wrap.className = 'stack';

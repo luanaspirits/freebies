@@ -541,6 +541,18 @@
 
   /* ---------- LEAD FORM (sends to Luana's inbox via FormSubmit) ---------- */
   var TO_EMAIL = 'luana@luanaspirits.com';
+
+  /* Leads go to Luana's Google Sheet + inbox (Apps Script). FormSubmit is the backup route. */
+  var LEAD_URL = 'https://script.google.com/macros/s/AKfycbzDwvOpcWt07llRjZPm5n6RZqLMEuJT7fUqZIUQ83G7mJZU-20e4oosX378EODFA42b2A/exec';
+  function sendLead(payload) {
+    function okRes() { return { ok: true, json: function () { return Promise.resolve({ success: true }); } }; }
+    return fetch(LEAD_URL, { method: 'POST', body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d || d.success !== true) throw new Error((d && d.message) || 'sheet'); return okRes(); })
+      .catch(function () {
+        return fetch('https://formsubmit.co/ajax/' + TO_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      });
+  }
   var MEMBERSHIP = 'https://readings.luanaspirits.com/membership/';
   var FIRST_LIGHT = 'https://stan.store/LuanaSpirits/p/the-first-light-reading';
   var HOW_LONG = ['Less than 3 months', '3 to 12 months', '1 to 2 years', 'More than 2 years'];
@@ -604,9 +616,7 @@
         'DECODER ANSWERS': qa
       };
       btn.disabled = true; btn.firstChild.textContent = 'Sending...';
-      fetch('https://formsubmit.co/ajax/' + TO_EMAIL, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload)
-      }).then(function (r) {
+      sendLead(payload).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
           if (!r.ok || String(d.success) === 'false') throw new Error('fail');
           box.innerHTML = '';
