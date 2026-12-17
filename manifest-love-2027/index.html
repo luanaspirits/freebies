@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manifest Love in 2027 · Pick a Card · Luana Spirits</title>
+<meta name="description" content="The #1 thing you can do to manifest love in 2027. Pick Rose Quartz, Amethyst or Clear Quartz and receive your message from Luana Spirits.">
+<meta property="og:title" content="The #1 Thing You Can Do to Manifest Love in 2027 · Pick a Card">
+<meta property="og:description" content="Pick Rose Quartz, Amethyst or Clear Quartz and receive your message for love in 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #1a0a20; --plum: #2a1233; --plum2: #3d1f47; --plum3: #5b2f6b;
+    --violet: #8b5fa8; --lav: #c9b3d9; --gold: #c9a55f; --gold2: #e3c27f;
+    --text: #efe4f3; --soft: #bfaec8; --line: rgba(227,194,127,.22);
+    --card: rgba(255,255,255,.045); --white: #fff; --shade: rgba(26,10,32,.55);
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.7;
+    color: var(--text); background: radial-gradient(ellipse at 20% 0%, #4a2458 0%, var(--plum) 40%, var(--bg) 100%) fixed var(--bg);
+    min-height: 100vh;
+  }
+  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star { position: absolute; border-radius: 50%; background: var(--white); animation: tw 4s infinite ease-in-out; }
+  @keyframes tw { 0%,100% { opacity: .15 } 50% { opacity: .9 } }
+
+  b, strong { font-weight: 500; color: var(--gold2); }
+  em { font-family: var(--serif); font-style: italic; }
+  a { color: var(--gold2); }
+  a:focus-visible, .btn:focus-visible, button:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+
+  .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  section { padding-block: 34px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold2); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; margin: 0; }
+  h2 { font-size: clamp(28px, 5.4vw, 38px); line-height: 1.15; }
+  h2 em { color: var(--gold2); }
+  p { margin: 0; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .rule { height: 2px; width: 100%; background: linear-gradient(90deg, var(--gold), var(--violet) 60%, transparent); }
+  .pill { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; padding: 5px 12px; border-radius: 30px; background: var(--plum3); color: var(--gold2); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--sans); font-weight: 500; font-size: 16px; letter-spacing: .6px; color: var(--white); text-decoration: none; background: linear-gradient(135deg, var(--gold), var(--violet)); border-radius: 40px; padding: 15px 30px; box-shadow: 0 8px 30px rgba(201,165,95,.25); transition: transform .2s, box-shadow .2s; border: 0; cursor: pointer; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(201,165,95,.35); }
+  .btn.ghost { background: transparent; border: 1px solid var(--gold2); color: var(--gold2); box-shadow: none; }
+  .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+  /* HEADER */
+  .top { position: relative; z-index: 1; text-align: center; padding-block: 52px 10px; }
+  .top .wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .top h1 { font-size: clamp(42px, 10vw, 76px); line-height: 1.02; }
+  .top h1 em { color: var(--gold2); display: block; }
+  .tagline { font-family: var(--serif); font-style: italic; color: var(--lav); font-size: clamp(18px, 3.4vw, 22px); max-width: 34ch; line-height: 1.45; }
+
+  /* LETTER */
+  .letter { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .letter p { color: var(--text); }
+  .letter .sign { font-family: var(--serif); font-style: italic; color: var(--gold2); font-size: 19px; }
+
+  /* DECK */
+  .ritual { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .ritual .steps { color: var(--soft); max-width: 46ch; }
+  .deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 420px; margin-top: 6px; }
+  .back { aspect-ratio: 2 / 3; border-radius: 14px; border: 1px solid rgba(227,194,127,.55); cursor: pointer; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, var(--plum3), var(--plum2) 55%, var(--bg)); box-shadow: 0 6px 24px rgba(0,0,0,.35);
+    transition: transform .25s, box-shadow .25s; padding: 0; color: var(--gold2); }
+  .back::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(227,194,127,.35); border-radius: 9px; }
+  .back span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; }
+  .back:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 14px 34px rgba(201,165,95,.3); }
+  .deck.done .back { opacity: .25; pointer-events: none; }
+  .deck .back.picked { opacity: 1; transform: translateY(-8px); box-shadow: 0 0 34px rgba(227,194,127,.45); }
+
+  /* REVEAL */
+  .reveal { display: none; border-radius: 24px; border: 1px solid rgba(227,194,127,.5); background: linear-gradient(160deg, var(--plum2), rgba(91,47,107,.35)); padding: 30px 24px; box-shadow: 0 0 60px rgba(227,194,127,.12); flex-direction: column; gap: 18px; text-align: left; scroll-margin-top: 20px; }
+  .reveal.show { display: flex; animation: rise .7s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+  .reveal .num { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: var(--soft); text-transform: uppercase; }
+  .reveal h3 { font-size: clamp(30px, 6.4vw, 42px); line-height: 1.1; color: var(--white); }
+  .reveal h3 em { color: var(--gold2); }
+  .reveal .msg { display: flex; flex-direction: column; gap: 12px; }
+  .box { border-radius: 14px; padding: 16px 18px; background: var(--shade); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .box .label { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--lav); }
+  .box.aff p { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--gold2); line-height: 1.45; }
+  .again { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .again button { background: transparent; border: 1px solid var(--line); color: var(--soft); font-family: var(--mono); font-size: 12px; letter-spacing: 1px; padding: 9px 16px; border-radius: 30px; cursor: pointer; }
+  .again button:hover { border-color: var(--gold2); color: var(--gold2); }
+
+  /* OFFER */
+  .offer { border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(201,165,95,.14), rgba(139,95,168,.2)); padding: 28px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .offer .amt { font-family: var(--serif); font-size: 40px; color: var(--white); line-height: 1; }
+  .offer .amt small { font-family: var(--mono); font-size: 12px; color: var(--soft); letter-spacing: 1px; }
+  ul.marks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  ul.marks li { position: relative; padding-left: 28px; }
+  ul.marks li::before { content: "\2726"; position: absolute; left: 0; top: 0; color: var(--gold2); font-size: 14px; line-height: 1.9; }
+  .small { font-size: 14.5px; color: var(--soft); }
+
+  .final { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; padding-block: 40px 10px; }
+
+  /* FOOTER */
+  footer { position: relative; z-index: 1; text-align: center; padding-block: 40px 60px; color: var(--soft); font-size: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  footer .sig { font-family: var(--serif); font-size: 26px; color: var(--gold2); }
+  footer .role { font-family: var(--mono); font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; }
+  footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+  footer .links a { text-decoration: none; }
+  footer .email { user-select: all; color: var(--gold2); }
+  footer .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 13px; }
+  footer .legal a { color: var(--soft); }
+  footer .fine { font-size: 12.5px; max-width: 60ch; line-height: 1.6; opacity: .85; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star { animation: none; opacity: .5 } html { scroll-behavior: auto }
+    .reveal.show { animation: none } .btn, .back { transition: none }
+  }
+
+  .deck { grid-template-columns: repeat(3, 1fr); max-width: 520px; }
+  .back { aspect-ratio: 3 / 4; }
+  .back .cr { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 14px; letter-spacing: .5px; color: var(--text); }
+  .gem { width: 46px; height: 46px; border-radius: 50% 50% 46% 54% / 60% 58% 42% 40%; box-shadow: inset -6px -8px 14px rgba(0,0,0,.25), inset 6px 6px 12px rgba(255,255,255,.45), 0 0 22px var(--glow); }
+  .gem.rose { background: radial-gradient(circle at 35% 30%, #fde3ea, #f2a7bd 55%, #c97690); --glow: rgba(242,167,189,.55); }
+  .gem.ame { background: radial-gradient(circle at 35% 30%, #e6d2f7, #a678d6 55%, #6c3fa0); --glow: rgba(166,120,214,.55); }
+  .gem.clear { background: radial-gradient(circle at 35% 30%, #ffffff, #dfe9f2 55%, #a9bccd); --glow: rgba(223,233,242,.6); }
+  .back .pile { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
+  .reveal .gem { margin-bottom: 4px; }
+  .steps3 { display: grid; gap: 10px; }
+  .steps3 .box p { color: var(--text); }
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">A pick-a-card from @luanaspirits</div>
+    <h1>The #1 Thing You Can Do to <em>Manifest Love in 2027</em></h1>
+    <p class="tagline">Three crystals. Three steps to union. Choose the one you feel drawn to.</p>
+    <span class="pill">Free · pick a card</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="letter">
+      <div class="eyebrow">A little note from me</div>
+      <p>Hi beautiful soul 💜</p>
+      <p>As 2026 closes, so many of you are asking me the same question: what can I actually do to call in the love I want next year?</p>
+      <p>After 4,000+ readings, the answer keeps coming back to you. The love you receive grows from the love you give yourself. Whether you're single, in a connection, or on a twin flame journey, your power is in your own hands.</p>
+      <p>Take a breath, look at the three crystals, and choose the one you feel drawn to.</p>
+      <p class="sign">With so much love, Luana</p>
+    </div>
+  </section>
+
+  <div class="rule" role="presentation"></div>
+
+  <section class="ritual" id="pull">
+    <div class="eyebrow">Your pick</div>
+    <h2>Take a breath, <em>then choose.</em></h2>
+    <p class="steps">Place a hand on your heart. Ask quietly: <em>"What is my number one step to love in 2027?"</em> Then tap the crystal you feel drawn to.</p>
+    <div class="deck" id="deck" role="group" aria-label="Choose a crystal"></div>
+
+    <article class="reveal" id="reveal" aria-live="polite">
+      <div class="gem" id="rGem"></div>
+      <div class="num" id="rNum"></div>
+      <h3 id="rTitle"></h3>
+      <div class="msg" id="rMsg"></div>
+      <div class="box">
+        <span class="label">Your practice for 2027</span>
+        <p id="rPrompt"></p>
+      </div>
+      <div class="box aff">
+        <span class="label">Say this out loud</span>
+        <p id="rAff"></p>
+      </div>
+      <div class="again">
+        <button type="button" id="again">Read the other two crystals</button>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <div class="offer">
+      <div class="eyebrow">Your free gift</div>
+      <h2 style="font-size:clamp(26px,5vw,34px)">Become Magnetic <em>To Love</em></h2>
+      <p style="color:var(--soft)">Your crystal showed you one step. This free interactive roadmap helps you live all three, starting with the inner child part of you that's been afraid to let love in.</p>
+      <ul class="marks">
+        <li>Real-life scenarios that walk you through receiving love, step by step</li>
+        <li>Self-love affirmation cards to pull any time you need to re-anchor</li>
+        <li>A private journal you can download and keep</li>
+      </ul>
+      <div class="cta-row" style="justify-content:flex-start">
+        <a class="btn" href="https://freebies.luanaspirits.com/become-magnetic-to-love/" target="_blank" rel="noopener">Get Become Magnetic To Love</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="offer" style="background:var(--card)">
+      <div class="eyebrow">If you want your own messages</div>
+      <h2 style="font-size:clamp(24px,4.6vw,30px)">The First Light <em>Reading</em></h2>
+      <p style="color:var(--soft)">These crystals carry a message for the collective. If you'd love a personal reading on your own love path, whether you're calling in new love or in a connection, my First Light Reading is a gentle place to start with me.</p>
+      <div class="cta-row" style="justify-content:flex-start">
+        <a class="btn ghost" href="https://stan.store/LuanaSpirits/p/the-first-light-reading-public" target="_blank" rel="noopener">Book my First Light Reading</a>
+      </div>
+      <p class="small">No pressure at all. Your crystal message is yours either way.</p>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="eyebrow">Before you go</div>
+    <h2>Inner union creates <em>outer union.</em></h2>
+    <p style="color:var(--soft);max-width:48ch">Every day you either choose the love you want or settle for what you're getting. Here's to choosing it in 2027, beautiful soul. Tell me in the comments which crystal you picked.</p>
+    <div class="cta-row">
+      <a class="btn ghost" href="#pull" id="backTop">Pick again</a>
+      <a class="btn" href="https://freebies.luanaspirits.com/become-magnetic-to-love/" target="_blank" rel="noopener">Get the free gift</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="sig">With love, Luana Spirits 💜</div>
+  <div class="role">Intuitive for Spiritual Relationships &amp; Spiritual Business</div>
+  <div class="links">
+    <a href="https://luanaspirits.com">luanaspirits.com</a>
+    <a href="https://readings.luanaspirits.com/">Readings</a>
+    <a href="https://readings.luanaspirits.com/membership/">Membership</a>
+    <a href="https://www.tiktok.com/@luanaspirits" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.instagram.com/luanaspirits" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@luanaspirits/" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  <div>Questions? <span class="email">luana@luanaspirits.com</span></div>
+  <nav class="legal" aria-label="Legal">
+    <a href="https://luanaspirits.com/privacy/">Privacy Policy</a>
+    <a href="https://luanaspirits.com/terms/">Terms of Service</a>
+  </nav>
+  <p class="fine">Readings and card messages are for spiritual guidance, personal growth and entertainment purposes only, and are not a substitute for therapy or medical, psychological, legal or financial advice. No outcome is guaranteed.</p>
+  <p class="fine">&copy; 2026 Luana Spirits Consulting. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  var s = document.getElementById('stars');
+  for (var i = 0; i < 70; i++) {
+    var d = document.createElement('div'); d.className = 'star';
+    var z = Math.random() * 2 + 1;
+    d.style.cssText = 'width:' + z + 'px;height:' + z + 'px;left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;animation-delay:' + Math.random() * 4 + 's';
+    if (Math.random() < .2) d.style.background = '#e3c27f';
+    s.appendChild(d);
+  }
+
+  var CARDS = [
+    { g: 'rose', n: 'Pile 1 · Rose Quartz', t: 'Love Yourself at the <em>Deepest Level</em>',
+      m: ['If you picked Rose Quartz, your number one thing for 2027 is loving yourself at the deepest level.',
+          'Inner union creates outer union. The relationship you have with yourself becomes the template for the love you receive.',
+          'This is inner child work, Divine Reparenting: becoming the steady, loving presence your younger self always needed.'],
+      p: 'Each night, ask your younger self what she needed today, and give it to her.',
+      a: 'I am the steady, loving presence I always needed.' },
+    { g: 'ame', n: 'Pile 2 · Amethyst', t: 'Let Everyone Be <em>Your Mirror</em>',
+      m: ['If you picked Amethyst, your number one thing for 2027 is letting everyone be your mirror.',
+          'Every person who triggers you, inspires you or reflects something back is showing you where more self-love is waiting.',
+          'Every person you meet can bring you closer to self-love, not further from it.'],
+      p: 'Next time something stirs you, swap "why is this happening to me?" for "what is this showing me about how I love myself?"',
+      a: 'Everyone in my life is bringing me closer to myself.' },
+    { g: 'clear', n: 'Pile 3 · Clear Quartz', t: 'Be Devoted to <em>Your Vision</em>',
+      m: ['If you picked Clear Quartz, your number one thing for 2027 is being devoted to your vision of love.',
+          'Every day you either choose the love you want or settle for what you\'re getting.',
+          'Devotion is not waiting. It is choosing, again and again, the love you know you deserve.'],
+      p: 'Write down the love you want to live in 2027, and let that vision guide your choices, your standards and your energy.',
+      a: 'I choose the love I want, every single day.' }
+  ];
+
+  var deck = document.getElementById('deck'), reveal = document.getElementById('reveal');
+
+  function build() {
+    deck.innerHTML = ''; deck.classList.remove('done');
+    CARDS.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'back';
+      b.setAttribute('aria-label', c.n);
+      b.innerHTML = '<span class="cr"><span class="gem ' + c.g + '"></span><span class="pile">Pile ' + (i + 1) + '</span></span>';
+      b.addEventListener('click', function () { pick(b, i); });
+      deck.appendChild(b);
+    });
+  }
+
+  function pick(btn, i) {
+    if (deck.classList.contains('done')) return;
+    deck.classList.add('done'); btn.classList.add('picked');
+    var c = CARDS[i];
+    document.getElementById('rGem').className = 'gem ' + c.g;
+    document.getElementById('rNum').textContent = c.n;
+    document.getElementById('rTitle').innerHTML = c.t;
+    document.getElementById('rMsg').innerHTML = c.m.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+    document.getElementById('rPrompt').textContent = c.p;
+    document.getElementById('rAff').textContent = '"' + c.a + '"';
+    reveal.classList.add('show');
+    setTimeout(function () { reveal.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+  }
+
+  function reset() {
+    reveal.classList.remove('show'); build();
+    document.getElementById('pull').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('again').addEventListener('click', reset);
+  document.getElementById('backTop').addEventListener('click', function (e) { e.preventDefault(); reset(); });
+  build();
+})();
+</script>
+</body>
+</html>
