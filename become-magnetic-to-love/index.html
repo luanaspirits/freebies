@@ -1,289 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Become Magnetic To Love, an interactive roadmap for healing the inner child block that keeps you from receiving love.">
-<title>Become Magnetic To Love</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Become Magnetic To Love · A Free Roadmap · Luana Spirits</title>
+<meta name="description" content="A free guided roadmap for becoming magnetic to love: the 3 steps to union, a 1-minute check-in, 12 practice scenarios, affirmation cards and a private journal.">
+<meta property="og:title" content="Become Magnetic To Love · A Free Roadmap from Luana Spirits">
+<meta property="og:description" content="The 3 steps to union, explained simply, with practices, journal prompts and a 7-day starter plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  --bg: #1a0a20; --plum: #2a1233; --plum2: #3d1f47; --plum3: #5b2f6b;
+  --violet: #8b5fa8; --lav: #c9b3d9; --gold: #c9a55f; --gold2: #e3c27f;
+  --text: #efe4f3; --soft: #bfaec8; --line: rgba(227,194,127,.22);
+  --card: rgba(255,255,255,.045); --shade: rgba(26,10,32,.55);
+  --serif: 'Playfair Display', Georgia, serif; --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif; --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.7; color: var(--text);
+  background: radial-gradient(ellipse at 20% 0%, #4a2458 0%, var(--plum) 40%, var(--bg) 100%) fixed var(--bg); min-height: 100vh; }
+#stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.star { position: absolute; border-radius: 50%; background: #fff; animation: tw 4s infinite ease-in-out; }
+@keyframes tw { 0%,100% { opacity: .15 } 50% { opacity: .9 } }
+#app, footer { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+b, strong { font-weight: 500; color: var(--gold2); }
+em { font-family: var(--serif); font-style: italic; color: var(--gold2); }
+a { color: var(--gold2); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; text-wrap: balance; line-height: 1.12; }
+h1 { font-size: clamp(40px, 9vw, 64px); }
+h1.h1s { font-size: clamp(32px, 7vw, 46px); }
+h2 { font-size: clamp(28px, 5.6vw, 38px); }
+h3 { font-size: clamp(22px, 4.4vw, 28px); }
+p { margin: 0; }
+.eyebrow, .label { font-family: var(--mono); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold2); }
+.label { font-size: 11px; letter-spacing: 2.5px; color: var(--lav); display: flex; align-items: center; gap: 8px; }
+.muted { color: var(--soft); }
+.small { font-size: 14px; color: var(--soft); }
+.lede { font-family: var(--serif); font-style: italic; color: var(--lav); font-size: clamp(18px, 3.4vw, 21px); line-height: 1.5; }
 
-  :root {
-    --bg: #2a2040;
-    --bg-2: #362a4d;
-    --bg-3: #1a1226;
-    --ink: #f7f2fa;
-    --ink-soft: rgba(247,242,250,0.82);
-    --ink-faint: rgba(247,242,250,0.56);
-    --pink: #e896c4;
-    --pink-2: #f0b8d9;
-    --purple: #a97fd4;
-    --purple-2: #c9a8e8;
-    --gold: #e8c988;
-    --holo: linear-gradient(135deg,#c9a8e8 0%,#f0b8d9 50%,#e8c988 100%);
-    --card: rgba(255,255,255,0.06);
-    --card-2: rgba(255,255,255,0.095);
-    --border: rgba(169,127,212,0.22);
-    --border-strong: rgba(169,127,212,0.40);
-  }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 10px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 18px; }
+.hi { font-family: var(--mono); font-size: 12px; color: var(--soft); }
+.tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; margin-bottom: 8px; scrollbar-width: none;
+  background: rgba(30,12,38,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 30px; padding: 7px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .5px; color: var(--soft); cursor: pointer; }
+.tab.on { background: var(--gold2); color: var(--bg); border-color: var(--gold2); }
+.page { display: flex; flex-direction: column; gap: 22px; padding-bottom: 30px; }
+.page > section { display: flex; flex-direction: column; gap: 14px; }
 
-  html, body { min-height: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Nunito', sans-serif;
-    position: relative;
-  }
+.hero { text-align: center; align-items: center; padding: 26px 0 6px; }
+.hero.tight { padding-top: 10px; }
+.gems { display: flex; gap: 14px; justify-content: center; margin-top: 6px; }
+.gem { display: inline-block; flex: none; border-radius: 50% 50% 46% 54% / 60% 58% 42% 40%; box-shadow: inset -5px -7px 12px rgba(0,0,0,.25), inset 5px 5px 10px rgba(255,255,255,.45), 0 0 18px var(--glow); }
+.gem.rose { background: radial-gradient(circle at 35% 30%, #fde3ea, #f2a7bd 55%, #c97690); --glow: rgba(242,167,189,.5); }
+.gem.ame { background: radial-gradient(circle at 35% 30%, #e6d2f7, #a678d6 55%, #6c3fa0); --glow: rgba(166,120,214,.5); }
+.gem.clear { background: radial-gradient(circle at 35% 30%, #fff, #dfe9f2 55%, #a9bccd); --glow: rgba(223,233,242,.55); }
 
-  /* Ambient background: aurora glow + star field, sits behind everything */
-  #bg-fx {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse at 15% 0%, rgba(232,150,196,0.10) 0%, transparent 45%),
-      radial-gradient(ellipse at 85% 10%, rgba(232,201,136,0.07) 0%, transparent 45%),
-      radial-gradient(ellipse at 50% 100%, rgba(169,127,212,0.10) 0%, transparent 55%);
-  }
-  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .s-star {
-    position: absolute; width: 2px; height: 2px; border-radius: 50%;
-    background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,0.8);
-    animation: twinkle 4s ease-in-out infinite;
-  }
-  @keyframes twinkle { 0%,100%{opacity:.15;transform:scale(.8)} 50%{opacity:.9;transform:scale(1.3)} }
+.card, .block, .entry, .offer { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.offer { background: linear-gradient(135deg, rgba(201,165,95,.14), rgba(139,95,168,.2)); }
+.offer .btn { align-self: flex-start; }
+.soft-cta { text-align: center; font-size: 15px; color: var(--soft); padding: 6px 0; }
+.quote { border-left: 3px solid var(--gold2); padding: 8px 0 8px 18px; display: flex; flex-direction: column; gap: 8px; }
+.quote p { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--text); }
+.quote.aff p { color: var(--gold2); }
 
-  #app { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding: 36px 20px 64px; }
+ul.marks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+ul.marks li { position: relative; padding-left: 26px; }
+ul.marks li::before { content: "\2726"; position: absolute; left: 0; color: var(--gold2); font-size: 13px; line-height: 1.9; }
+ol.practice { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+ol.practice li::marker { color: var(--gold2); font-family: var(--mono); }
 
-  h1, h2, h3 { font-family: 'Poppins', sans-serif; color: var(--ink); margin-bottom: 12px; }
-  h1 { font-weight: 800; font-size: 32px; line-height: 1.2; letter-spacing: -0.3px; }
-  h2 { font-weight: 700; font-size: 23px; }
-  h3 { font-weight: 700; font-size: 17px; }
-  p { line-height: 1.75; color: var(--ink-soft); font-size: 15px; margin-bottom: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none; font-weight: 500; font-size: 16px; letter-spacing: .4px;
+  color: #fff; background: linear-gradient(135deg, var(--gold), var(--violet)); padding: 13px 24px; border-radius: 40px; box-shadow: 0 8px 26px rgba(201,165,95,.22); transition: transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; border: 1px solid var(--gold2); color: var(--gold2); box-shadow: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row.center { justify-content: center; }
+.back { align-self: flex-start; background: none; border: 0; color: var(--soft); font-family: var(--mono); font-size: 13px; cursor: pointer; padding: 0; }
+.saved { font-family: var(--mono); font-size: 13px; color: var(--gold2); }
 
-  .holo-text { background: var(--holo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-style: italic; }
-  .eyebrow { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--pink-2); margin-bottom: 10px; font-weight: 500; }
-  .eyebrow.spaced { margin-top: 26px; }
+form { display: flex; flex-direction: column; gap: 12px; }
+input, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--shade); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+textarea { resize: vertical; min-height: 84px; }
+form .btn { align-self: flex-start; }
+.jq { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--text); margin-top: 6px; }
 
-  /* Glass cards */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 26px;
-    margin-bottom: 18px;
-    backdrop-filter: blur(6px);
-  }
+.steps { display: flex; flex-direction: column; gap: 12px; }
+.step-tile { display: flex; align-items: center; gap: 16px; text-align: left; cursor: pointer; padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); transition: transform .2s, border-color .2s; }
+.step-tile:hover { transform: translateY(-2px); border-color: var(--gold2); }
+.step-tile div { display: flex; flex-direction: column; gap: 2px; }
+.step-tile .k { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--lav); }
+.step-tile .t { font-family: var(--serif); font-size: 21px; line-height: 1.25; }
+.step-tile .s { font-size: 15px; color: var(--soft); }
+.step-head { text-align: center; align-items: center; padding: 6px 0; }
 
-  /* Buttons */
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px;
-    padding: 13px 28px; border-radius: 999px; border: none; cursor: pointer;
-    letter-spacing: 0.2px; text-decoration: none;
-  }
-  .btn.gold { background: var(--holo); color: #241a35; box-shadow: 0 6px 22px rgba(169,127,212,0.4), inset 0 1px 0 rgba(255,255,255,0.3); }
-  .btn.gold:hover { transform: translateY(-1px); }
-  .btn.ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--border-strong); }
-  .btn.ghost:hover { color: var(--ink); border-color: var(--purple-2); }
-  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.plan { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.plan li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.plan li div { flex: 1; display: flex; flex-direction: column; }
+.plan .d { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
+.plan .t { font-size: 15.5px; line-height: 1.5; }
+.plan li.done .t { color: var(--soft); text-decoration: line-through; text-decoration-color: rgba(227,194,127,.5); }
+.tick { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1px solid var(--gold2); background: transparent; color: var(--bg); cursor: pointer; font-size: 14px; }
+.plan li.done .tick { background: var(--gold2); }
+.plan .go { background: none; border: 0; color: var(--gold2); font-size: 20px; cursor: pointer; padding: 4px; }
 
-  input[type=text] {
-    width: 100%; background: var(--card-2); border: 1px solid var(--border);
-    border-radius: 12px; padding: 14px 16px; font-family: 'Nunito', sans-serif;
-    font-size: 16px; color: var(--ink); margin-bottom: 16px;
-  }
-  input[type=text]::placeholder { color: var(--ink-faint); }
-  textarea {
-    width: 100%; background: var(--card-2); border: 1px solid var(--border);
-    border-radius: 12px; color: var(--ink); font-family: 'Nunito', sans-serif;
-    font-size: 14.5px; padding: 14px; resize: vertical; min-height: 85px; margin-bottom: 14px;
-  }
-  .journal-q { font-size: 14px; color: var(--ink-soft); margin-bottom: 6px; font-weight: 600; }
+.checks { display: flex; flex-direction: column; gap: 10px; }
+.check { display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 16px; line-height: 1.5; }
+.check .box { width: 20px; height: 20px; flex: none; margin-top: 2px; border-radius: 6px; border: 1px solid var(--gold2); }
+.check.on { border-color: var(--gold2); background: rgba(227,194,127,.1); }
+.check.on .box { background: var(--gold2); box-shadow: inset 0 0 0 3px var(--plum); }
 
-  /* Top bar */
-  .topbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; }
-  .topbar-left { display: flex; align-items: center; gap: 12px; }
-  .topbar-icon {
-    width: 36px; height: 36px; border-radius: 11px; background: var(--holo);
-    display: flex; align-items: center; justify-content: center; font-size: 16px;
-    box-shadow: 0 4px 16px rgba(169,127,212,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
-  }
-  .topbar-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); }
-  .premium-pill {
-    background: var(--holo); color: #241a35; font-family: 'Nunito', sans-serif; font-weight: 800;
-    font-size: 12px; border-radius: 999px; padding: 9px 18px; text-decoration: none;
-    box-shadow: 0 4px 16px rgba(169,127,212,0.35);
-  }
+.group { display: flex; flex-direction: column; gap: 10px; }
+.sc-list { display: flex; flex-direction: column; gap: 8px; }
+.sc { display: flex; align-items: center; gap: 12px; text-align: left; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--shade); cursor: pointer; }
+.sc:hover { border-color: var(--gold2); }
+.sc .ic { font-size: 22px; }
+.sc .tx { flex: 1; display: flex; flex-direction: column; }
+.sc .t { font-weight: 400; font-size: 16px; line-height: 1.35; }
+.sc .s { font-size: 14px; color: var(--soft); line-height: 1.4; }
+.sc .chk { color: var(--gold2); }
+.progress { height: 6px; border-radius: 6px; background: var(--shade); overflow: hidden; }
+.progress div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--violet)); }
 
-  /* Nav tabs */
-  .tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
-  .tab {
-    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 12.5px;
-    background: var(--card); border: 1px solid var(--border); color: var(--ink-faint);
-    border-radius: 999px; padding: 9px 16px; cursor: pointer;
-  }
-  .tab:hover { color: var(--ink-soft); }
-  .tab.active { background: var(--holo); color: #241a35; border-color: transparent; }
+.dots { display: flex; gap: 6px; }
+.dots span { width: 28px; height: 4px; border-radius: 4px; background: var(--shade); }
+.dots span.on { background: var(--gold2); }
+.prompt { font-family: var(--serif); font-size: 21px; line-height: 1.45; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice { text-align: left; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 16px; }
+.choice.on { border-color: var(--gold2); background: rgba(227,194,127,.12); }
+.insight { border-radius: 16px; padding: 16px 18px; background: var(--shade); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; animation: rise .5s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
 
-  /* Save reminder */
-  .save-reminder {
-    background: linear-gradient(135deg, rgba(232,201,136,0.12), rgba(240,184,217,0.08));
-    border: 1px solid var(--border-strong); border-radius: 14px; padding: 14px 18px;
-    font-size: 13px; color: var(--ink-soft); margin-bottom: 20px; display: flex; gap: 10px; align-items: flex-start;
-  }
+.pull { align-self: center; width: 230px; aspect-ratio: 2/3; position: relative; border: 0; background: none; cursor: pointer; perspective: 900px; padding: 0; }
+.face { position: absolute; inset: 0; border-radius: 18px; border: 1px solid rgba(227,194,127,.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 22px;
+  backface-visibility: hidden; transition: transform .7s; }
+.front { background: radial-gradient(circle at 50% 40%, var(--plum3), var(--plum2) 60%, var(--bg)); font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); }
+.backf { background: linear-gradient(160deg, var(--plum2), rgba(91,47,107,.7)); transform: rotateY(180deg); }
+.pull.flipped .front { transform: rotateY(-180deg); }
+.pull.flipped .backf { transform: rotateY(0); }
+.aff-t { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--gold2); text-align: center; }
 
-  /* Instructions list */
-  .steps { list-style: none; margin-bottom: 16px; }
-  .steps li { display: flex; gap: 14px; margin-bottom: 14px; font-size: 14.5px; color: var(--ink-soft); }
-  .steps .num { flex-shrink: 0; font-family: 'DM Mono', monospace; font-size: 13px; color: var(--gold); padding-top: 1px; }
-  .steps strong { color: var(--ink); }
-  .rhythm { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-soft); }
-  .rhythm strong { color: var(--ink); }
+.breath { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 0; }
+.orb { width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #e6d2f7, #a678d6 55%, #6c3fa0); box-shadow: 0 0 50px rgba(166,120,214,.5); transition: transform 4s ease-in-out; }
+.orb.in, .orb.hold-in { transform: scale(1.6); }
+.orb.out, .orb.hold-out { transform: scale(1); }
+.phase { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--lav); }
 
-  /* Roadmap */
-  .map-grid { display: grid; gap: 12px; margin-bottom: 20px; }
-  .map-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    padding: 17px 20px; cursor: pointer; display: flex; align-items: center; gap: 16px;
-    transition: all .15s;
-  }
-  .map-card:hover { background: var(--card-2); border-color: var(--border-strong); transform: translateX(2px); }
-  .map-icon { font-size: 22px; flex-shrink: 0; }
-  .map-text { flex: 1; }
-  .map-text .t { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); }
-  .map-text .s { font-size: 12.5px; color: var(--ink-faint); }
-  .check {
-    width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border-strong);
-    flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--ink-faint);
-  }
-  .check.done { background: var(--holo); color: #241a35; border-color: transparent; }
+.entry .q { font-family: var(--serif); font-style: italic; color: var(--lav); }
 
-  .choice-list { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
-  .choice {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 15px 18px; cursor: pointer; font-size: 14.5px; color: var(--ink-soft); transition: all .15s;
-  }
-  .choice:hover { border-color: var(--purple-2); background: var(--card-2); }
-  .choice.selected { border-color: var(--pink-2); background: linear-gradient(135deg, rgba(255,138,209,0.1), rgba(169,127,212,0.08)); color: var(--ink); }
-
-  /* Insight / prompt box, matches the dark gradient prompt panels */
-  .insight {
-    background: linear-gradient(135deg, #170f26, #1c1340, #170f26);
-    border: 1px solid var(--border-strong); border-radius: 16px; padding: 22px; margin-top: 16px;
-    position: relative; overflow: hidden;
-  }
-  .insight .k { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
-  .insight.alt .k { color: var(--pink-2); }
-  .insight p { font-family: 'Fraunces', serif; font-style: italic; font-size: 15.5px; color: var(--ink-soft); margin: 0; line-height: 1.7; }
-
-  .back-link { display: inline-block; color: var(--ink-faint); font-size: 13px; margin-bottom: 16px; cursor: pointer; }
-  .back-link:hover { color: var(--ink-soft); }
-
-  /* Card pull */
-  .pull-intro { font-size: 13.5px; color: var(--ink-faint); margin-bottom: 20px; }
-  .flip-scene { perspective: 1200px; margin-bottom: 22px; }
-  .flip-card { position: relative; width: 100%; min-height: 220px; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.4,.2,.2,1); }
-  .flip-card.flipped { transform: rotateY(180deg); }
-  .flip-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 20px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; }
-  .flip-front { background: var(--holo); }
-  .flip-front .mark { font-family: 'Poppins', serif; font-size: 30px; color: #241a35; letter-spacing: 0.08em; }
-  .flip-front .tap { font-family: 'DM Mono', monospace; color: rgba(36,26,53,0.65); font-size: 11px; margin-top: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .flip-back { background: linear-gradient(135deg, #170f26, #1c1340, #170f26); border: 1px solid var(--border-strong); transform: rotateY(180deg); }
-  .flip-back p { font-family: 'Fraunces', serif; font-size: 20px; font-style: italic; color: var(--ink); margin: 0; line-height: 1.5; }
-
-  /* Breathe */
-  .breathe-wrap { display: flex; flex-direction: column; align-items: center; padding: 16px 0 8px; }
-  .breathe-ball { width: 130px; height: 130px; border-radius: 50%; background: var(--holo); box-shadow: 0 0 50px rgba(169,127,212,0.4); transition: transform 4s ease-in-out; margin-bottom: 22px; }
-  .breathe-label { font-family: 'Poppins', sans-serif; font-size: 18px; color: var(--ink); min-height: 26px; }
-  .box-steps { display: flex; gap: 6px; margin-top: 8px; margin-bottom: 18px; }
-  .box-steps span { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--ink-faint); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; }
-  .box-steps span.on { background: var(--holo); color: #241a35; border-color: transparent; }
-
-  /* Journal entries */
-  .entry { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px; }
-  .entry:last-child { border: none; margin: 0; padding: 0; }
-  .entry .tt { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-  .entry .q { font-size: 12.5px; color: var(--ink-faint); margin-bottom: 2px; }
-  .entry .a { font-size: 14px; color: var(--ink-soft); margin-bottom: 8px; }
-
-  /* Premium CTA, full version (used once) */
-  .quizcta-card {
-    background: linear-gradient(135deg, rgba(201,168,232,0.14), rgba(240,184,217,0.10));
-    border: 1px solid var(--border-strong); border-radius: 20px; padding: 30px 26px; text-align: center; margin-top: 8px;
-  }
-  .quizcta-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--pink); margin-bottom: 10px; }
-  .quizcta-title { font-family: 'Fraunces', serif; font-weight: 600; font-size: 23px; color: var(--ink); margin-bottom: 12px; }
-  .quizcta-body { font-size: 13.5px; line-height: 1.65; color: var(--ink-soft); max-width: 440px; margin: 0 auto 14px; }
-  .quizcta-list { list-style: none; text-align: left; max-width: 380px; margin: 0 auto 20px; font-size: 13px; color: var(--ink-soft); }
-  .quizcta-list li { padding: 5px 0 5px 18px; position: relative; }
-  .quizcta-list li::before { content: '\2726'; position: absolute; left: 0; color: var(--gold); font-size: 11px; top: 8px; }
-
-  /* Premium CTA, light version (used sparingly, everywhere else) */
-  .premcta-card {
-    display: flex; align-items: flex-start; gap: 13px;
-    background: linear-gradient(135deg, rgba(232,201,136,0.08), rgba(240,184,217,0.06));
-    border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-top: 10px;
-  }
-  .premcta-emoji { font-size: 20px; line-height: 1; }
-  .premcta-body { flex: 1; }
-  .premcta-text { font-size: 13px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 6px; }
-  .premcta-link { font-size: 12.5px; font-weight: 700; color: var(--pink-2); text-decoration: none; border-bottom: 1px solid rgba(240,184,217,0.4); padding-bottom: 1px; }
-  .premcta-link:hover { color: var(--ink); }
-
-  /* Share banner */
-  .share-banner { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-top: 20px; text-align: center; }
-  .share-banner .k { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--purple-2); margin-bottom: 8px; }
-  .share-banner p { font-size: 13.5px; margin-bottom: 14px; }
-
-  /* Learn tab */
-  .learn-list { display: flex; flex-direction: column; gap: 8px; }
-  .learn-item {
-    display: flex; align-items: center; gap: 10px; padding: 15px 18px;
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: all .15s;
-  }
-  .learn-item:hover { background: var(--card-2); border-color: var(--border-strong); transform: translateX(2px); }
-  .learn-item.static { cursor: default; flex-direction: column; align-items: flex-start; }
-  .learn-item .t { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); }
-  .learn-item .s { font-size: 12.5px; color: var(--ink-faint); }
-  .learn-item a { text-decoration: none; }
-  .learn-item .why { margin-top: 5px; line-height: 1.55; font-size: 12.5px; color: var(--ink-faint); }
-  .linklist-tier { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--purple-2); }
-
-  /* Quote text used in card journal */
-  .quote-text { font-family: 'Fraunces', serif; font-style: italic; color: var(--ink); font-size: 18px; margin: 0; }
-  .prompt-text { color: var(--ink-soft); }
-
-  /* Footer */
-  .site-footer { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; }
-  .site-footer .brand { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
-  .site-footer .links { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.5px; color: var(--ink-faint); line-height: 1.9; }
-  .site-footer a { color: var(--purple-2); text-decoration: none; }
-  .site-footer a:hover { color: var(--pink); }
+footer { text-align: center; padding-block: 30px 60px; color: var(--soft); font-size: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; border-top: 1px solid var(--line); margin-top: 20px; }
+footer .sig { font-family: var(--serif); font-size: 24px; color: var(--gold2); }
+footer .role { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+footer .links, footer .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+footer .links a { text-decoration: none; }
+footer .legal a { color: var(--soft); font-size: 13px; }
+footer .fine { font-size: 12.5px; max-width: 60ch; line-height: 1.6; opacity: .85; }
+@media (prefers-reduced-motion: reduce) { .star { animation: none; opacity: .5 } .face, .orb, .btn { transition: none } .insight { animation: none } }
 </style>
 </head>
 <body>
-<div id="bg-fx"></div>
-<div id="stars"></div>
+<div id="stars" aria-hidden="true"></div>
 <div id="app"></div>
-
+<footer>
+  <div class="sig">With love, Luana Spirits 💜</div>
+  <div class="role">Intuitive for Spiritual Relationships &amp; Spiritual Business</div>
+  <div class="links">
+    <a href="https://luanaspirits.com">luanaspirits.com</a>
+    <a href="https://readings.luanaspirits.com/">Readings</a>
+    <a href="https://readings.luanaspirits.com/membership/">Membership</a>
+    <a href="https://www.tiktok.com/@luanaspirits" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.instagram.com/luanaspirits" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@luanaspirits/" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  <div>Questions? <span class="email">luana@luanaspirits.com</span></div>
+  <nav class="legal" aria-label="Legal">
+    <a href="https://luanaspirits.com/privacy/">Privacy Policy</a>
+    <a href="https://luanaspirits.com/terms/">Terms of Service</a>
+  </nav>
+  <p class="fine">Readings and card messages are for spiritual guidance, personal growth and entertainment purposes only, and are not a substitute for therapy or medical, psychological, legal or financial advice. No outcome is guaranteed.</p>
+  <p class="fine">&copy; 2026 Luana Spirits Consulting. All rights reserved.</p>
+</footer>
 <script>
-/* ---------- AMBIENT BACKGROUND (built once, not re-rendered) ---------- */
-(function initStars() {
-  const wrap = document.getElementById("stars");
-  const n = 12;
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement("div");
-    s.className = "s-star";
-    s.style.top = Math.random() * 100 + "%";
-    s.style.left = Math.random() * 100 + "%";
-    s.style.animationDelay = (Math.random() * 4) + "s";
-    wrap.appendChild(s);
-  }
-})();
-
-/* ---------- DATA ---------- */
-
+(function () { var s = document.getElementById('stars'); for (var i = 0; i < 60; i++) { var d = document.createElement('div'); d.className = 'star'; var z = Math.random() * 2 + 1;
+  d.style.cssText = 'width:' + z + 'px;height:' + z + 'px;left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;animation-delay:' + Math.random() * 4 + 's'; if (Math.random() < .2) d.style.background = '#e3c27f'; s.appendChild(d); } })();
 const scenarios = [
   {
     id: "compliment", icon: "\u{1F4AC}",
@@ -772,429 +679,462 @@ const cards = [
   "You showed up today. That's enough."
 ];
 
-const learnArticles = [
-  { id: "how-to-receive", title: "How To Receive Love", body: [
-      "Receiving love is a skill, not a personality trait. Most of us were never taught it.",
-      "Step one is noticing your resistance. When love shows up, whether as a compliment, help, or affection, pay attention to what your body does. Do you tense up? Deflect? Change the subject?",
-      "Step two is talking to that part of you instead of pushing past it. Ask it gently, what are you afraid of right now? You're not trying to force the resistance away, you're trying to understand it.",
-      "Step three is practicing in small doses. Let one compliment land this week without deflecting. That's it. Receiving is built through repetition, not willpower."
-  ]},
-  { id: "why-self-love", title: "Why Self-Love Is The Key", body: [
-      "Self-love isn't a bonus step, it's the foundation everything else gets built on.",
-      "When you sit in self-love, your physical reality begins to shift to mirror it. You start attracting people, situations, and love that reflect the way you already treat yourself.",
-      "This is why receiving and self-love are so connected. It's hard to receive love from someone else while you're still withholding it from yourself.",
-      "You don't have to overhaul your whole life to start. Small, consistent acts of self-love, even five minutes a day, are what actually rewire the pattern over time."
-  ]},
-  { id: "protector-part", title: "Understanding Your Protector Part", body: [
-      "If you find it hard to receive love, there's likely a protector part of you working overtime, usually one that formed in childhood.",
-      "A lot of us learned that if we reject ourselves first, criticize ourselves before anyone else can, or stay hyperindependent, we can't get hurt. It felt like safety.",
-      "This part isn't the enemy. It kept you safe once, in a situation where you needed it. The work now is thanking it for trying to protect you, and gently showing it that it's safe to soften.",
-      "You don't have to fight this part. You just have to stop letting it make all the decisions."
-  ]}
+
+/* ================= CONTENT ================= */
+
+const FL_URL = "https://stan.store/LuanaSpirits/p/the-first-light-reading-public";
+
+const STEPS = [
+  {
+    id: "rose", num: 1, gem: "rose", crystal: "Rose Quartz",
+    title: "Love Yourself at the Deepest Level",
+    short: "Inner union creates outer union.",
+    truth: [
+      "The relationship you have with yourself becomes the template for the love you receive. If you're harsh with yourself, kindness from someone else feels foreign. If you abandon yourself, love that stays feels suspicious.",
+      "This is the deepest layer of becoming magnetic. Not more manifesting. Not more waiting. Becoming the steady, loving presence your younger self always needed."
+    ],
+    signs: [
+      "You deflect compliments or make a joke so they don't land",
+      "You criticize yourself before anyone else gets the chance",
+      "You feel safer giving than receiving",
+      "You go hyper-independent when things get hard",
+      "Part of you believes you have to earn love by being perfect, helpful or low-maintenance"
+    ],
+    why: [
+      "Somewhere young in you, you learned that love had conditions. Maybe love came when you were good, quiet, useful or easy. A part of you formed to protect you, and it decided it was safer to reject yourself first than to be rejected.",
+      "That protector part isn't the enemy. It kept you safe once. The work now is thanking it, and gently showing it that it's safe to soften. You don't have to fight this part. You just have to stop letting it make all the decisions."
+    ],
+    practice: [
+      { t: "Notice", d: "When love shows up (a compliment, help, affection), pause and notice what happens in your body. Tight chest? Urge to change the subject? Just notice." },
+      { t: "Ask", d: "Gently ask that part: \"What are you afraid of right now?\" Listen for the young answer. It's usually something like \"they'll leave\" or \"it won't last\"." },
+      { t: "Reparent", d: "Each night, ask your younger self what she needed today, and give it to her. A kind word, rest, a boundary, a treat. This is Divine Reparenting in five minutes." },
+      { t: "Let one in", d: "This week, let one compliment land without deflecting. Just say \"thank you\" and breathe. Receiving is a muscle." }
+    ],
+    plain: "When you stop abandoning yourself, the right love can't miss you.",
+    prompts: [
+      "What did my younger self learn she had to do to be loved?",
+      "Where am I still harder on myself than I would ever be on a friend?",
+      "What does my inner child need from me this week?"
+    ],
+    scenarios: ["compliment", "self-critic", "comfort", "care-when-sick"],
+    aff: "I am the steady, loving presence I always needed."
+  },
+  {
+    id: "ame", num: 2, gem: "ame", crystal: "Amethyst",
+    title: "Let Everyone Be Your Mirror",
+    short: "Every person brings you closer to self-love.",
+    truth: [
+      "Every person who triggers you, inspires you or reflects something back to you is showing you where more self-love is waiting. The person who ignores you, the friend who gets what you want, the partner who pulls away. They're all mirrors.",
+      "This isn't about blaming yourself for how people treat you. It's about taking your power back. When you see the mirror, you stop asking \"why is this happening to me?\" and start asking \"what is this showing me?\""
+    ],
+    signs: [
+      "The same kind of person or situation keeps showing up in your life",
+      "Someone else's success stings more than you want to admit",
+      "You replay what someone said or did for days",
+      "You feel like love is always just out of reach, or always on someone else's terms",
+      "You can see what others need to heal, but not what their behaviour is reflecting in you"
+    ],
+    why: [
+      "Your outer world tends to echo your inner world. When there's a belief like \"I'm too much\" or \"I'm not chosen\", life keeps handing you moments that bring it to the surface. Not to punish you, but so you can finally see it and heal it.",
+      "Admiration is a mirror too. What you love in someone else is often a quality that's waiting to be claimed in you."
+    ],
+    practice: [
+      { t: "Catch the charge", d: "When someone stirs a strong feeling in you, good or bad, pause. That charge is the signal." },
+      { t: "Swap the question", d: "Instead of \"why is this happening to me?\", ask \"what is this showing me about how I love myself?\"" },
+      { t: "Find the match", d: "Ask: where do I do this to myself? If he isn't choosing you, where are you not choosing you? If she feels \"too much\", where are you dimming yourself?" },
+      { t: "Give it to yourself", d: "Whatever you wish they'd give you (attention, reassurance, respect), find one way to give it to yourself today." }
+    ],
+    plain: "The people who frustrate you most are pointing at the love you haven't given yourself yet.",
+    prompts: [
+      "Who has stirred me up most this month, and what might they be reflecting?",
+      "What quality do I admire in someone else that wants to be claimed in me?",
+      "What do I wish someone would give me that I could start giving myself?"
+    ],
+    scenarios: ["admired", "loved-one", "i-love-you", "win-celebrated"],
+    aff: "Everyone in my life is bringing me closer to myself."
+  },
+  {
+    id: "clear", num: 3, gem: "clear", crystal: "Clear Quartz",
+    title: "Be Devoted to Your Vision",
+    short: "Choose the love you want, every day.",
+    truth: [
+      "Every day you either choose the love you want or settle for what you're getting. Devotion isn't waiting. It's choosing, again and again, the love you know you deserve.",
+      "You have way more power in this than you've been told. Your vision guides your choices, your standards and your energy, even when nothing in real life has changed yet."
+    ],
+    signs: [
+      "You lower your standards when someone shows a little interest",
+      "Your mood depends on whether he texted today",
+      "You know what you want, but you keep accepting less \"for now\"",
+      "You hold your vision for a while, then drop it when real life looks different",
+      "You're waiting for proof before you let yourself believe"
+    ],
+    why: [
+      "When we experience the opposite of what we desire, our desire gets clearer. That clarity is a gift. The trap is letting what's happening right now decide what you're allowed to want.",
+      "Devotion means your vision stays steady even when real life is still catching up. And if someone can't meet you there, you're allowed to stop waiting and choose yourself."
+    ],
+    practice: [
+      { t: "Write it", d: "Write the love you want to live in 2027. Not who, but how it feels: how you're spoken to, how safe you feel, what an ordinary Tuesday looks like." },
+      { t: "Read it daily", d: "Read it every morning. Let it be your filter: does this choice match my vision or my fear?" },
+      { t: "Hold one standard", d: "Pick one thing you won't accept anymore. Hold it gently and fully this week." },
+      { t: "Act as her", d: "Ask: what would the woman already living this love do today? Do one small thing she'd do." }
+    ],
+    plain: "Choosing the love you want might mean letting go of what you've been settling for.",
+    prompts: [
+      "What does the love I want feel like on an ordinary day?",
+      "Where am I settling right now, and what is it costing me?",
+      "What is one standard I'm ready to hold in 2027?"
+    ],
+    scenarios: ["chosen", "twin-flame-return", "help-offered", "gift"],
+    aff: "I choose the love I want, every single day."
+  }
 ];
 
+const CHECKIN = [
+  { s: "rose", t: "I find it hard to receive compliments or help." },
+  { s: "rose", t: "I'm usually harder on myself than anyone else is." },
+  { s: "ame", t: "The same patterns keep showing up in my love life." },
+  { s: "ame", t: "Other people's behaviour gets under my skin for days." },
+  { s: "clear", t: "I know what I want, but I keep accepting less." },
+  { s: "clear", t: "My hope rises and falls with what he does or doesn't do." }
+];
 
-const PREMIUM_URL = "https://stan.store/LuanaSpirits/p/the-first-light-reading-public";
+const PLAN = [
+  { d: "Day 1", t: "Do the check-in, then read your starting step.", go: "checkin" },
+  { d: "Day 2", t: "Practice: Someone Gives You a Compliment.", sc: "compliment" },
+  { d: "Day 3", t: "Read Step 1 and answer one journal prompt.", step: "rose" },
+  { d: "Day 4", t: "Practice: Being Hard On Yourself First.", sc: "self-critic" },
+  { d: "Day 5", t: "Read Step 2 and try the mirror question once today.", step: "ame" },
+  { d: "Day 6", t: "Read Step 3 and write your vision for 2027.", step: "clear" },
+  { d: "Day 7", t: "Pull a card, read your journal back, and notice how far you've come.", tab: "cards" }
+];
 
-/* ---------- STATE ---------- */
+/* ================= STATE ================= */
 
+const STORAGE_KEY = "become-magnetic-to-love-v2";
 let state = {
-  name: "", screen: "name", activeTab: "roadmap",
-  scenarioId: null, stepIndex: 0, stepChoice: null,
-  currentCard: null, cardFlipped: false,
-  journal: {}, cardJournal: [],
-  learnOpen: null, breathing: false
+  name: "", tab: "home", view: null,
+  scId: null, scStep: 0, scChoice: null,
+  checks: [], checkDone: false,
+  journal: {}, stepJournal: {}, cardJournal: [], done: [],
+  card: null, flipped: false, saved: ""
 };
 
-function go(patch) { state = { ...state, ...patch }; render(); }
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { const s = JSON.parse(raw); ["name","checks","checkDone","journal","stepJournal","cardJournal","done"].forEach(k => { if (s[k] !== undefined) state[k] = s[k]; }); return; }
+    const old = localStorage.getItem("become-magnetic-to-love-v1");
+    if (old) { const o = JSON.parse(old); if (o.name) state.name = o.name; if (o.journal) state.journal = o.journal; if (o.cardJournal) state.cardJournal = o.cardJournal; }
+  } catch (e) {}
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ name: state.name, checks: state.checks, checkDone: state.checkDone, journal: state.journal, stepJournal: state.stepJournal, cardJournal: state.cardJournal, done: state.done })); } catch (e) {}
+}
+function go(patch, top) { stopBreath(); state = Object.assign({}, state, patch); save(); render(); if (top !== false) window.scrollTo({ top: 0, behavior: "smooth" }); }
 
-/* ---------- SHARED PIECES ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const stepById = id => STEPS.find(s => s.id === id);
+const scById = id => scenarios.find(s => s.id === id);
+const scStepOf = id => STEPS.find(s => s.scenarios.includes(id));
 
-function saveReminder() {
-  return `<div class="save-reminder"><span>\u{1F49C}</span><span>You can journal on paper and just click through the prompts, or type it here. <strong>Your answers now save automatically</strong> in this browser, on this device, so they will be here next time you visit. They will not follow you to a different browser or device though, so it is still worth hitting <strong>Download My Journal</strong> for a backup you can keep.</span></div>`;
+/* ================= PIECES ================= */
+
+function gem(cls, size) { return `<span class="gem ${cls}" style="width:${size}px;height:${size}px"></span>`; }
+
+function nav() {
+  const items = [["home","Home"],["path","The 3 Steps"],["practice","Practice"],["cards","Card Pull"],["breathe","Breathe"],["journal","Journal"]];
+  return `<nav class="tabs" aria-label="Sections">${items.map(([id, l]) => `<button class="tab ${state.tab === id ? "on" : ""}" onclick="go({tab:'${id}',view:null,scId:null})">${l}</button>`).join("")}</nav>`;
 }
 
-function resourceNoteFull() {
-  return `<div class="quizcta-card">
-    <div class="quizcta-eyebrow">Want To Go Deeper</div>
-    <div class="quizcta-title">The First Light Reading</div>
-    <p class="quizcta-body">A personal reading on your own love path. Whether you're calling in new love or in a connection, we look at:</p>
-    <ul class="quizcta-list">
-      <li>What's blocking you from receiving love right now</li>
-      <li>Where you are in your inner union</li>
-      <li>How to become magnetic to the love you want in 2027</li>
-    </ul>
-    <a class="btn gold" href="${PREMIUM_URL}" target="_blank" rel="noopener">Book Your First Light Reading</a>
-  </div>`;
-}
-
-function resourceNotePill() {
-  return `<div class="premcta-card">
-    <div class="premcta-emoji">\u2728</div>
-    <div class="premcta-body">
-      <div class="premcta-text">Want a personal reading on your love path? The First Light Reading picks up right where this roadmap leaves off.</div>
-      <a class="premcta-link" href="${PREMIUM_URL}" target="_blank" rel="noopener">Take a look &rarr;</a>
-    </div>
-  </div>`;
-}
-
-function shareBanner() {
-  return `<div class="share-banner">
-    <div class="k">Share Your Journey</div>
-    <p>Had a realization or a win? Tell me in the comments on the video that brought you here. I read them.</p>
-  </div>`;
-}
-
-function topbar() {
-  return `<div class="topbar">
-    <div class="topbar-left">
-      <div class="topbar-icon">\u2728</div>
-      <div class="topbar-title">Become Magnetic To <span class="holo-text">Love</span></div>
-    </div>
-    <a class="premium-pill" href="${PREMIUM_URL}" target="_blank" rel="noopener">Reading</a>
-  </div>`;
-}
-
-function tabs() {
-  const items = [
-    { id: "roadmap", label: "Roadmap" }, { id: "cards", label: "Card Pull" },
-    { id: "learn", label: "Learn" }, { id: "breathe", label: "Breathe" }, { id: "journal", label: "My Journal" }
-  ];
-  return `<div class="tabs">${items.map(i =>
-    `<div class="tab ${state.activeTab === i.id ? "active" : ""}" onclick="go({activeTab:'${i.id}', screen:'${i.id}', scenarioId:null, stepIndex:0, stepChoice:null})">${i.label}</div>`
-  ).join("")}</div>`;
-}
-
-function footer() {
-  return `<div class="site-footer">
-    <div class="brand">Luana <span class="holo-text">Spirits</span></div>
-    <div class="links">
-      <a href="mailto:luana@luanaspirits.com">luana@luanaspirits.com</a> &middot;
-      <a href="https://luanaspirits.com/privacy/" target="_blank" rel="noopener">Privacy Policy</a> &middot;
-      <a href="https://luanaspirits.com/terms/" target="_blank" rel="noopener">Terms &amp; Conditions</a> &middot; &copy; 2026
-    </div>
+function flCta(small) {
+  if (small) return `<div class="soft-cta">Want a personal reading on your own love path? <a href="${FL_URL}" target="_blank" rel="noopener">The First Light Reading &rarr;</a></div>`;
+  return `<div class="offer">
+    <div class="eyebrow">When you want your own messages</div>
+    <h3>The First Light <em>Reading</em></h3>
+    <p>This roadmap is for everyone. If you'd love to know what's blocking love for <em>you</em>, where you are in your inner union, and how to become magnetic in 2027, my First Light Reading is a gentle place to start with me. Calling in new love or in a connection, both are welcome.</p>
+    <a class="btn" href="${FL_URL}" target="_blank" rel="noopener">Book my First Light Reading</a>
+    <p class="small">No pressure at all. Everything in here is yours either way.</p>
   </div>`;
 }
 
 function shell(inner) {
-  document.getElementById("app").innerHTML = topbar() + tabs() + inner + footer();
-}
-
-/* ---------- NAME GATE ---------- */
-
-function renderName() {
   document.getElementById("app").innerHTML = `
-    <div class="topbar-left" style="margin-bottom:22px;">
-      <div class="topbar-icon">\u2728</div>
-      <div class="topbar-title">Become Magnetic To <span class="holo-text">Love</span></div>
-    </div>
-    <div class="eyebrow">Standard tier and up</div>
-    <h1>The ultimate roadmap for divine feminines and spiritual women to heal their inner child and receive love.</h1>
-    <div class="card">
-      <div class="eyebrow">How To Use This</div>
-      <ul class="steps">
-        <li><span class="num">01</span><span>Start with the <strong>Roadmap</strong>, a library of 12 real-life scenarios, each with 3 steps to walk through. Do one now, or one a day, whatever feels right.</span></li>
-        <li><span class="num">02</span><span><strong>Pull a Card</strong> any time you need a quick reset or a reminder to come back to.</span></li>
-        <li><span class="num">03</span><span>Visit <strong>Learn</strong> when you want to understand the concepts a little deeper.</span></li>
-        <li><span class="num">04</span><span>Use <strong>Breathe</strong> anytime your body needs to settle before you begin.</span></li>
-      </ul>
-      <div class="rhythm"><strong>A simple rhythm:</strong> in your first couple weeks, aim for one scenario a day, that's 3 steps and a short journal each time. After that, come back weekly to pull a card, revisit your journal, and check in with yourself.</div>
-    </div>
-    <div class="card">
-      <p style="margin-bottom:0;">There's a lot in here, and that's on purpose. The more scenarios you walk through, the more patterns you'll start to recognize in yourself, and recognizing a pattern is always the first real step to changing it. Go at your own pace. There's no version of this you can do wrong.</p>
-    </div>
-    <div class="card">
-      <h3>What should I call you?</h3>
-      <p>Every response in here will be personal to you.</p>
-      <input type="text" id="nameInput" placeholder="Your first name" />
-      <button class="btn gold" onclick="submitName()">Begin</button>
-    </div>
-    ${footer()}
-  `;
+    <header class="bar"><div class="brand">${gem("rose",22)}<span>Become Magnetic To <em>Love</em></span></div>${state.name ? `<span class="hi">Hi, ${esc(state.name)}</span>` : ""}</header>
+    ${state.name ? nav() : ""}
+    <main class="page">${inner}</main>`;
 }
 
-function submitName() {
-  const val = document.getElementById("nameInput").value.trim();
-  go({ name: val || "beautiful soul", screen: "roadmap", activeTab: "roadmap" });
-}
+/* ================= SCREENS ================= */
 
-/* ---------- ROADMAP TAB ---------- */
-
-function renderRoadmapHub() {
-  const cardsHtml = scenarios.map(s => {
-    const done = !!state.journal[s.id];
-    return `<div class="map-card" onclick="go({screen:'scenario', scenarioId:'${s.id}', stepIndex:0, stepChoice:null})">
-      <div class="map-icon">${s.icon}</div>
-      <div class="map-text"><div class="t">${s.title}</div><div class="s">${s.teaser}</div></div>
-      <div class="check ${done ? "done" : ""}">${done ? "&#10003;" : ""}</div>
-    </div>`;
-  }).join("");
+function renderWelcome() {
   shell(`
-    <h2>Welcome, ${state.name}</h2>
-    <div class="save-reminder"><span>\u{1F49C}</span><span>A note before you begin: <strong>your answers save automatically</strong> in this browser, on this device. Close the tab, come back next week, it will still be here. It will not follow you to a different browser or device though, and clearing your browser's data will erase it, so download your journal now and then whenever you want a backup you can keep.</span></div>
-    <p>12 real-life scenarios, each with 3 steps. Walk through them in any order, one now or one a day, whatever feels right.</p>
-    <div class="map-grid">${cardsHtml}</div>
-    ${resourceNotePill()}
-  `);
+    <section class="hero">
+      <div class="eyebrow">A free gift from Luana Spirits</div>
+      <h1>Become Magnetic <em>To Love</em></h1>
+      <p class="lede">A guided roadmap for the woman who's ready to receive the love she's calling in, starting with the part of her that's been afraid to let it in.</p>
+      <div class="gems">${gem("rose",34)}${gem("ame",34)}${gem("clear",34)}</div>
+    </section>
+    <section class="card">
+      <div class="eyebrow">What's inside</div>
+      <ul class="marks">
+        <li><b>The 3 steps to union</b>, explained simply, with signs, practices and journal prompts</li>
+        <li><b>A 1-minute check-in</b> that shows you which step to start with</li>
+        <li><b>12 real-life practice scenarios</b> for learning to receive love</li>
+        <li><b>A 7-day starter plan</b>, affirmation cards, a breathing tool and a private journal</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h3>What should I call you?</h3>
+      <p class="muted">Everything in here becomes personal to you. Your answers stay on this device only.</p>
+      <form onsubmit="event.preventDefault();startApp()">
+        <input id="nm" type="text" autocomplete="given-name" placeholder="Your first name" maxlength="40" aria-label="Your first name">
+        <button class="btn" type="submit">Begin</button>
+      </form>
+    </section>`);
+}
+function startApp() { const v = document.getElementById("nm").value.trim(); if (!v) { document.getElementById("nm").focus(); return; } go({ name: v, tab: "home" }); }
+
+function renderHome() {
+  const rec = recommendation();
+  shell(`
+    <section class="hero tight">
+      <div class="eyebrow">Welcome, ${esc(state.name)}</div>
+      <h1 class="h1s">Inner union creates <em>outer union.</em></h1>
+      <p class="lede">Being magnetic to love isn't about doing more or trying harder. It's about softening enough to let love in, and becoming someone love can't miss.</p>
+    </section>
+
+    <section>
+      <div class="eyebrow">Start here</div>
+      <h2>The 3 steps <em>to union</em></h2>
+      <div class="steps">${STEPS.map(stepTile).join("")}</div>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow">1-minute check-in</div>
+      ${rec ? `<h3>Your starting step: <em>${rec.crystal}</em></h3>
+        <p>Based on your check-in, start with <b>Step ${rec.num}: ${rec.title}</b>. All three steps work together, so you'll get to every one.</p>
+        <div class="row"><button class="btn" onclick="go({tab:'path',view:'${rec.id}'})">Open Step ${rec.num}</button><button class="btn ghost" onclick="go({view:'checkin'})">Redo check-in</button></div>`
+      : `<h3>Where are you <em>starting?</em></h3><p>Six quick statements. Tap the ones that feel true, and I'll show you which step to begin with.</p>
+        <button class="btn" onclick="go({view:'checkin'})">Take the check-in</button>`}
+    </section>
+
+    <section>
+      <div class="eyebrow">Your first week</div>
+      <h2>A simple <em>7-day plan</em></h2>
+      <p class="muted">One small thing a day. Skip a day, come back the next. There's no version of this you can do wrong.</p>
+      <ol class="plan">${PLAN.map((p, i) => `<li class="${state.done.includes("d" + i) ? "done" : ""}">
+        <button class="tick" aria-label="Mark ${p.d} done" onclick="toggleDay(${i})">${state.done.includes("d" + i) ? "&#10003;" : ""}</button>
+        <div><span class="d">${p.d}</span><span class="t">${p.t}</span></div>
+        <button class="go" onclick="planGo(${i})" aria-label="Open ${p.d}">&rarr;</button></li>`).join("")}</ol>
+    </section>
+
+    ${flCta()}`);
+}
+function stepTile(s) {
+  return `<button class="step-tile ${s.gem}" onclick="go({tab:'path',view:'${s.id}'})">
+    ${gem(s.gem, 40)}<div><span class="k">Step ${s.num} · ${s.crystal}</span><span class="t">${s.title}</span><span class="s">${s.short}</span></div></button>`;
+}
+function toggleDay(i) { const k = "d" + i; const d = state.done.includes(k) ? state.done.filter(x => x !== k) : state.done.concat(k); go({ done: d }, false); }
+function planGo(i) { const p = PLAN[i]; if (p.go) return go({ view: "checkin" }); if (p.sc) return go({ tab: "practice", view: "sc", scId: p.sc, scStep: 0, scChoice: null }); if (p.step) return go({ tab: "path", view: p.step }); if (p.tab) return go({ tab: p.tab, view: null }); }
+
+function recommendation() {
+  if (!state.checkDone) return null;
+  const n = { rose: 0, ame: 0, clear: 0 };
+  state.checks.forEach(i => n[CHECKIN[i].s]++);
+  const order = ["rose", "ame", "clear"];
+  let best = "rose"; order.forEach(k => { if (n[k] > n[best]) best = k; });
+  return stepById(best);
+}
+
+function renderCheckin() {
+  shell(`
+    <button class="back" onclick="go({view:null})">&larr; Home</button>
+    <div class="eyebrow">1-minute check-in</div>
+    <h2>Tap what feels <em>true</em> right now</h2>
+    <p class="muted">Be honest. Nobody sees this but you.</p>
+    <div class="checks">${CHECKIN.map((c, i) => `<button class="check ${state.checks.includes(i) ? "on" : ""}" aria-pressed="${state.checks.includes(i)}" onclick="toggleCheck(${i})"><span class="box"></span>${c.t}</button>`).join("")}</div>
+    <div class="row"><button class="btn" onclick="go({checkDone:true,view:null})">See my starting step</button></div>`);
+}
+function toggleCheck(i) { const c = state.checks.includes(i) ? state.checks.filter(x => x !== i) : state.checks.concat(i); go({ checks: c }, false); }
+
+function renderPath() {
+  if (state.view && stepById(state.view)) return renderStep(stepById(state.view));
+  shell(`
+    <div class="eyebrow">The roadmap</div>
+    <h2>The 3 steps <em>to union</em></h2>
+    <p class="muted">They build on each other. Self-love is the foundation, mirrors show you where to look, and devotion keeps you choosing it.</p>
+    <div class="steps">${STEPS.map(stepTile).join("")}</div>
+    ${flCta(true)}`);
+}
+
+function renderStep(s) {
+  const saved = state.stepJournal[s.id] || [];
+  const idx = STEPS.indexOf(s), next = STEPS[idx + 1];
+  shell(`
+    <button class="back" onclick="go({view:null})">&larr; All steps</button>
+    <section class="step-head ${s.gem}">
+      ${gem(s.gem, 56)}
+      <div class="eyebrow">Step ${s.num} · ${s.crystal}</div>
+      <h2>${s.title}</h2>
+      <p class="lede">${s.short}</p>
+    </section>
+
+    <section class="block"><div class="label">The truth</div>${s.truth.map(p => `<p>${p}</p>`).join("")}</section>
+
+    <section class="block"><div class="label">Signs this is where you're stuck</div><ul class="marks">${s.signs.map(x => `<li>${x}</li>`).join("")}</ul></section>
+
+    <section class="block"><div class="label">Why it happens</div>${s.why.map(p => `<p>${p}</p>`).join("")}</section>
+
+    <section class="block"><div class="label">The practice</div>
+      <ol class="practice">${s.practice.map(p => `<li><b>${p.t}.</b> ${p.d}</li>`).join("")}</ol></section>
+
+    <section class="quote"><div class="label">In plain words</div><p>${s.plain}</p></section>
+
+    <section class="block"><div class="label">Journal</div>
+      ${s.prompts.map((q, i) => `<label class="jq" for="sj${i}">${q}</label><textarea id="sj${i}" rows="3">${esc(saved[i] || "")}</textarea>`).join("")}
+      <div class="row"><button class="btn" onclick="saveStep('${s.id}')">Save to my journal</button><span class="saved" id="sv"></span></div>
+    </section>
+
+    <section class="block"><div class="label">Practice this step</div>
+      <div class="sc-list">${s.scenarios.map(scRow).join("")}</div></section>
+
+    <section class="quote aff"><div class="label">Say this out loud</div><p>"${s.aff}"</p></section>
+
+    <div class="row">${next ? `<button class="btn" onclick="go({view:'${next.id}'})">Next: Step ${next.num}</button>` : `<button class="btn" onclick="go({tab:'practice',view:null})">Go to Practice</button>`}</div>
+    ${flCta(true)}`);
+}
+function saveStep(id) {
+  const s = stepById(id); const vals = s.prompts.map((_, i) => document.getElementById("sj" + i).value);
+  state.stepJournal = Object.assign({}, state.stepJournal, { [id]: vals }); save();
+  const el = document.getElementById("sv"); if (el) el.textContent = "Saved \u2713";
+}
+
+function scRow(id) {
+  const sc = scById(id); if (!sc) return "";
+  const has = state.journal[id];
+  return `<button class="sc" onclick="go({tab:'practice',view:'sc',scId:'${id}',scStep:0,scChoice:null})">
+    <span class="ic">${sc.icon}</span><span class="tx"><span class="t">${sc.title}</span><span class="s">${sc.teaser}</span></span>${has ? `<span class="chk">&#10003;</span>` : ""}</button>`;
+}
+
+function renderPractice() {
+  if (state.view === "sc") return renderScenario();
+  if (state.view === "close") return renderClosing();
+  if (state.view === "scj") return renderScJournal();
+  const total = scenarios.length, done = scenarios.filter(s => state.journal[s.id]).length;
+  shell(`
+    <div class="eyebrow">Practice</div>
+    <h2>Learn to <em>receive</em></h2>
+    <p class="muted">12 real-life moments, 3 short steps each. Pick the one that feels most like you right now. Each takes about 3 minutes.</p>
+    <div class="progress"><div style="width:${Math.round(done / total * 100)}%"></div></div>
+    <p class="small">${done} of ${total} journaled</p>
+    ${STEPS.map(s => `<div class="group"><div class="label">${gem(s.gem, 14)} Step ${s.num} · ${s.title}</div><div class="sc-list">${s.scenarios.map(scRow).join("")}</div></div>`).join("")}
+    ${flCta(true)}`);
 }
 
 function renderScenario() {
-  const s = scenarios.find(x => x.id === state.scenarioId);
-  const stepNum = state.stepIndex;
-  const step = s.steps[stepNum];
-  const chosen = state.stepChoice;
-  const isLastStep = stepNum === s.steps.length - 1;
-
-  const choicesHtml = step.choices.map((c, i) => `<div class="choice ${chosen === i ? "selected" : ""}" onclick="go({stepChoice:${i}})">${c.label}</div>`).join("");
-
-  const insightHtml = chosen !== null ? `
-    <div class="insight"><div class="k">What This Can Mean</div><p>${step.choices[chosen].insight}</p></div>
-    <div class="btn-row">
-      ${isLastStep
-        ? `<button class="btn gold" onclick="go({screen:'scenarioClosing'})">See Reflection</button>`
-        : `<button class="btn gold" onclick="go({stepIndex:${stepNum + 1}, stepChoice:null})">Continue to Step ${stepNum + 2}</button>`}
-      <button class="btn ghost" onclick="go({screen:'roadmap', scenarioId:null})">Back to Roadmap</button>
-    </div>` : "";
-
+  const sc = scById(state.scId), st = sc.steps[state.scStep], ch = state.scChoice, last = state.scStep === sc.steps.length - 1;
   shell(`
-    <div class="back-link" onclick="go({screen:'roadmap', scenarioId:null})">&larr; Back</div>
-    <div class="eyebrow">${s.icon} Step ${stepNum + 1} of ${s.steps.length}</div>
-    <h2>${s.title}</h2>
-    <p class="prompt-text">${step.prompt}</p>
-    <div class="choice-list">${choicesHtml}</div>
-    ${insightHtml}
-  `);
+    <button class="back" onclick="go({view:null,scId:null})">&larr; Practice</button>
+    <div class="eyebrow">${sc.icon} Moment ${state.scStep + 1} of ${sc.steps.length}</div>
+    <h2>${sc.title}</h2>
+    <div class="dots">${sc.steps.map((_, i) => `<span class="${i <= state.scStep ? "on" : ""}"></span>`).join("")}</div>
+    <p class="prompt">${st.prompt}</p>
+    <div class="choices">${st.choices.map((c, i) => `<button class="choice ${ch === i ? "on" : ""}" onclick="go({scChoice:${i}},false)">${c.label}</button>`).join("")}</div>
+    ${ch !== null ? `<div class="insight"><div class="label">What this can mean</div><p>${st.choices[ch].insight}</p></div>
+      <div class="row">${last ? `<button class="btn" onclick="go({view:'close'})">See your reflection</button>` : `<button class="btn" onclick="go({scStep:${state.scStep + 1},scChoice:null},false)">Next moment</button>`}</div>` : ""}`);
 }
-
-function renderScenarioClosing() {
-  const s = scenarios.find(x => x.id === state.scenarioId);
-  const lastStep = s.steps.length - 1;
+function renderClosing() {
+  const sc = scById(state.scId), s = scStepOf(sc.id);
   shell(`
-    <div class="back-link" onclick="go({screen:'scenario', stepIndex:${lastStep}})">&larr; Back</div>
-    <div class="eyebrow">${s.icon} Reflection</div>
-    <h2>${s.title}</h2>
-    <div class="insight alt"><div class="k">From Luana</div><p>${s.closing.replace("{name}", state.name)}</p></div>
-    <div class="btn-row">
-      <button class="btn gold" onclick="go({screen:'roadmapJournal'})">Journal About This</button>
-      <button class="btn ghost" onclick="go({screen:'roadmap', scenarioId:null})">Back to Roadmap</button>
-    </div>
-  `);
+    <button class="back" onclick="go({view:null,scId:null})">&larr; Practice</button>
+    <div class="eyebrow">${sc.icon} Reflection</div>
+    <h2>${sc.title}</h2>
+    <div class="quote"><div class="label">From Luana</div><p>${sc.closing.replace("{name}", esc(state.name))}</p></div>
+    ${s ? `<p class="muted">This moment is part of <b>Step ${s.num}: ${s.title}</b>.</p>` : ""}
+    <div class="row"><button class="btn" onclick="go({view:'scj'})">Journal about this</button>${s ? `<button class="btn ghost" onclick="go({tab:'path',view:'${s.id}'})">Read Step ${s.num}</button>` : ""}</div>`);
 }
-
-function renderRoadmapJournal() {
-  const s = scenarios.find(x => x.id === state.scenarioId);
-  const existing = state.journal[s.id] || ["", "", ""];
-  const fields = s.journalPrompts.map((q, i) => `<div class="journal-q">${q}</div><textarea id="j-${i}">${existing[i] || ""}</textarea>`).join("");
+function renderScJournal() {
+  const sc = scById(state.scId), ex = state.journal[sc.id] || [];
   shell(`
-    <div class="back-link" onclick="go({screen:'scenarioClosing'})">&larr; Back to reflection</div>
-    <div class="eyebrow">${s.icon} Journal</div>
-    <h2>${s.title}</h2>
-    ${saveReminder()}
-    ${fields}
-    <div class="btn-row">
-      <button class="btn gold" onclick="saveRoadmapJournal('${s.id}', ${s.journalPrompts.length})">Save Entry</button>
-      <button class="btn ghost" onclick="go({screen:'roadmap', scenarioId:null})">Back to Roadmap</button>
-    </div>
-  `);
+    <button class="back" onclick="go({view:'close'})">&larr; Reflection</button>
+    <div class="eyebrow">${sc.icon} Journal</div>
+    <h2>${sc.title}</h2>
+    ${sc.journalPrompts.map((q, i) => `<label class="jq" for="j${i}">${q}</label><textarea id="j${i}" rows="3">${esc(ex[i] || "")}</textarea>`).join("")}
+    <div class="row"><button class="btn" onclick="saveSc()">Save entry</button><button class="btn ghost" onclick="go({view:null,scId:null})">Back to Practice</button></div>`);
 }
-
-function saveRoadmapJournal(id, count) {
-  const answers = [];
-  for (let i = 0; i < count; i++) answers.push(document.getElementById("j-" + i).value);
-  state.journal[id] = answers;
-  go({ screen: "roadmap", scenarioId: null });
+function saveSc() {
+  const sc = scById(state.scId); const vals = sc.journalPrompts.map((_, i) => document.getElementById("j" + i).value);
+  go({ journal: Object.assign({}, state.journal, { [sc.id]: vals }), view: null, scId: null });
 }
-
-/* ---------- CARD PULL TAB ---------- */
 
 function renderCards() {
-  const backText = state.currentCard !== null ? cards[state.currentCard] : "";
+  const c = state.card;
   shell(`
-    <h2>A Message For ${state.name}</h2>
-    <p class="pull-intro">Pull a card any time you need an affirmation to re-anchor you in self-love energy, magnetic to love.</p>
-    <div class="flip-scene">
-      <div class="flip-card ${state.cardFlipped ? "flipped" : ""}" id="flipCard">
-        <div class="flip-face flip-front"><div><div class="mark">&#10022;</div><div class="tap">Tap Pull To Reveal</div></div></div>
-        <div class="flip-face flip-back"><p>"${backText}"</p></div>
-      </div>
-    </div>
-    <div class="btn-row">
-      <button class="btn gold" onclick="pullCard()">Pull a Card</button>
-      ${state.currentCard !== null && state.cardFlipped ? `<button class="btn ghost" onclick="go({screen:'cardJournal'})">Journal About This</button>` : ""}
-    </div>
-  `);
+    <div class="eyebrow">Card pull</div>
+    <h2>An affirmation <em>for today</em></h2>
+    <p class="muted">Take a breath, ask "what do I need to hear?", then tap the card.</p>
+    <button class="pull ${state.flipped ? "flipped" : ""}" onclick="pullCard()" aria-label="Pull a card">
+      <span class="face front">${gem("ame", 40)}<span>Tap to pull</span></span>
+      <span class="face backf">${c ? `<span class="aff-t">${esc(c)}</span>` : ""}</span>
+    </button>
+    ${state.flipped ? `<label class="jq" for="cj">How does this land for you today?</label><textarea id="cj" rows="3"></textarea>
+      <div class="row"><button class="btn" onclick="saveCard()">Save to journal</button><button class="btn ghost" onclick="go({flipped:false,card:null},false)">Pull another</button></div>` : ""}`);
 }
-
-function pullCard() {
-  let next;
-  do { next = Math.floor(Math.random() * cards.length); } while (next === state.currentCard && cards.length > 1);
-  state.currentCard = next;
-  state.cardFlipped = false;
-  render();
-  requestAnimationFrame(() => {
-    setTimeout(() => { state.cardFlipped = true; render(); }, 120);
-  });
-}
-
-function renderCardJournal() {
-  shell(`
-    <div class="back-link" onclick="go({screen:'cards'})">&larr; Back to card pull</div>
-    <div class="eyebrow">Journal</div>
-    <h2>What comes up for you?</h2>
-    <div class="card"><p class="quote-text">"${cards[state.currentCard]}"</p></div>
-    ${saveReminder()}
-    <div class="journal-q">What does this bring up for you, ${state.name}?</div>
-    <textarea id="cardResponse"></textarea>
-    <div class="btn-row">
-      <button class="btn gold" onclick="saveCardJournal()">Save Entry</button>
-      <button class="btn ghost" onclick="go({screen:'cards'})">Back to Card Pull</button>
-    </div>
-  `);
-}
-
-function saveCardJournal() {
-  const text = document.getElementById("cardResponse").value;
-  state.cardJournal.push({ card: cards[state.currentCard], response: text });
-  go({ screen: "cards" });
-}
-
-/* ---------- LEARN TAB ---------- */
-
-function renderLearn() {
-  if (state.learnOpen) {
-    const a = learnArticles.find(x => x.id === state.learnOpen);
-    shell(`<div class="back-link" onclick="go({learnOpen:null})">&larr; Back</div><h2>${a.title}</h2>${a.body.map(p => `<p>${p}</p>`).join("")}${resourceNotePill()}`);
-    return;
-  }
-  const items = learnArticles.map(a => `<div class="learn-item" onclick="go({learnOpen:'${a.id}'})"><div class="map-text"><div class="t">${a.title}</div><div class="s">A short read, just a few minutes</div></div></div>`).join("");
-  shell(`<h2>Learn</h2><p>A few short reads to go deeper into the concepts behind this roadmap.</p><div class="learn-list">${items}</div>${resourceNoteFull()}`);
-}
-
-/* ---------- BREATHE TAB (box breathing) ---------- */
+function pullCard() { if (state.flipped) return; const c = cards[Math.floor(Math.random() * cards.length)]; go({ card: c, flipped: true }, false); }
+function saveCard() { const r = document.getElementById("cj").value; go({ cardJournal: state.cardJournal.concat({ card: state.card, response: r, date: new Date().toLocaleDateString() }), flipped: false, card: null }, false); }
 
 let breathTimer = null;
-const BOX_PHASES = ["Breathe in...", "Hold...", "Breathe out...", "Hold..."];
-
+function stopBreath() { if (breathTimer) { clearInterval(breathTimer); breathTimer = null; } }
 function renderBreathe() {
   shell(`
-    <h2>Just Breathe, ${state.name}</h2>
-    <p>Your body has to feel safe before it can receive. Box breathing, 4 seconds each phase, is one way to help it get there.</p>
-    <div class="breathe-wrap">
-      <div class="breathe-ball" id="breatheBall"></div>
-      <div class="breathe-label" id="breatheLabel">Press start when you're ready</div>
-      <div class="box-steps" id="boxSteps">
-        <span data-p="0">Inhale</span><span data-p="1">Hold</span><span data-p="2">Exhale</span><span data-p="3">Hold</span>
-      </div>
-      <div class="btn-row"><button class="btn gold" id="breatheBtn" onclick="toggleBreathing()">Start</button></div>
-    </div>
-  `);
+    <div class="eyebrow">Breathe</div>
+    <h2>Settle your body <em>first</em></h2>
+    <p class="muted">Receiving is hard when your body is on guard. Box breathing tells your nervous system it's safe. In 4, hold 4, out 4, hold 4. A few rounds is enough.</p>
+    <div class="breath"><div class="orb" id="orb"></div><div class="phase" id="ph">Ready when you are</div></div>
+    <div class="row center"><button class="btn" id="bb" onclick="toggleBreath()">Start</button></div>`);
+}
+function toggleBreath() {
+  const orb = document.getElementById("orb"), ph = document.getElementById("ph"), bb = document.getElementById("bb");
+  if (breathTimer) { stopBreath(); orb.className = "orb"; ph.textContent = "Ready when you are"; bb.textContent = "Start"; return; }
+  const P = [["Breathe in", "in"], ["Hold", "hold-in"], ["Breathe out", "out"], ["Hold", "hold-out"]]; let i = 0;
+  const step = () => { ph.textContent = P[i][0]; orb.className = "orb " + P[i][1]; i = (i + 1) % 4; };
+  step(); breathTimer = setInterval(step, 4000); bb.textContent = "Stop";
 }
 
-function toggleBreathing() {
-  const ball = document.getElementById("breatheBall");
-  const label = document.getElementById("breatheLabel");
-  const btn = document.getElementById("breatheBtn");
-  const steps = document.querySelectorAll("#boxSteps span");
-  if (state.breathing) {
-    state.breathing = false;
-    clearTimeout(breathTimer);
-    ball.style.transform = "scale(1)";
-    label.textContent = "Press start when you're ready";
-    btn.textContent = "Start";
-    steps.forEach(s => s.classList.remove("on"));
-    return;
-  }
-  state.breathing = true;
-  btn.textContent = "Stop";
-  let phase = 0;
-  const runPhase = () => {
-    if (!state.breathing) return;
-    label.textContent = BOX_PHASES[phase];
-    steps.forEach(s => s.classList.toggle("on", parseInt(s.dataset.p) === phase));
-    ball.style.transition = "transform 4s ease-in-out";
-    if (phase === 0) ball.style.transform = "scale(1.4)";
-    else if (phase === 2) ball.style.transform = "scale(1)";
-    phase = (phase + 1) % 4;
-    breathTimer = setTimeout(runPhase, 4000);
-  };
-  runPhase();
+function renderJournal() {
+  let html = "";
+  STEPS.forEach(s => { const a = state.stepJournal[s.id]; if (a && a.some(x => x.trim())) html += entry(`Step ${s.num}: ${s.title}`, s.prompts, a); });
+  scenarios.forEach(sc => { const a = state.journal[sc.id]; if (a) html += entry(sc.title, sc.journalPrompts, a); });
+  if (state.cardJournal.length) html += `<div class="entry"><div class="label">Card pulls</div>${state.cardJournal.map(e => `<p class="q">"${esc(e.card)}"${e.date ? ` <span class="small">· ${esc(e.date)}</span>` : ""}</p><p>${esc(e.response || "(left blank)")}</p>`).join("")}</div>`;
+  shell(`
+    <div class="eyebrow">Your journal</div>
+    <h2>${esc(state.name)}'s <em>journal</em></h2>
+    <p class="muted">Saved on this device only. Download a copy so you never lose it.</p>
+    ${html || `<div class="card"><p>Nothing here yet. Start with a step or a practice, and your answers will collect here.</p></div>`}
+    <div class="row"><button class="btn" onclick="downloadJournal()">Download my journal</button></div>`);
 }
-
-/* ---------- MY JOURNAL TAB ---------- */
-
-function renderJournalTab() {
-  const roadmapEntries = scenarios.filter(s => state.journal[s.id]).map(s => {
-    const answers = state.journal[s.id];
-    const qas = s.journalPrompts.map((q, i) => `<div class="q">${q}</div><div class="a">${answers[i] || "(left blank)"}</div>`).join("");
-    return `<div class="entry"><div class="tt">${s.icon} ${s.title}</div>${qas}</div>`;
-  }).join("");
-  const cardEntries = state.cardJournal.map(e => `<div class="entry"><div class="tt">Card Pull</div><div class="q">"${e.card}"</div><div class="a">${e.response || "(left blank)"}</div></div>`).join("");
-  const all = roadmapEntries + cardEntries;
-  const empty = all === "" ? "<p>Nothing here yet. Walk through the roadmap or pull a card to start filling this in.</p>" : "";
-  shell(`<h2>My Journal, ${state.name}</h2>${saveReminder()}<div class="card">${all || empty}</div><div class="btn-row"><button class="btn gold" onclick="downloadJournal()">Download My Journal</button></div>${shareBanner()}${resourceNotePill()}`);
-}
-
+function entry(title, qs, a) { return `<div class="entry"><div class="label">${esc(title)}</div>${qs.map((q, i) => `<p class="q">${q}</p><p>${esc(a[i] || "(left blank)")}</p>`).join("")}</div>`; }
 function downloadJournal() {
-  let text = "BECOME MAGNETIC TO LOVE\nMy Journal, " + state.name + "\n\n";
-  scenarios.forEach(s => {
-    if (!state.journal[s.id]) return;
-    text += "== " + s.title + " ==\n";
-    s.journalPrompts.forEach((q, i) => { text += q + "\n" + (state.journal[s.id][i] || "(left blank)") + "\n\n"; });
-  });
-  if (state.cardJournal.length) {
-    text += "== Card Pull ==\n";
-    state.cardJournal.forEach(e => { text += '"' + e.card + '"\n' + (e.response || "(left blank)") + "\n\n"; });
-  }
-  if (text.trim() === "BECOME MAGNETIC TO LOVE\nMy Journal, " + state.name) text += "No entries yet.\n";
-  const blob = new Blob([text], { type: "text/plain" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "my-magnetic-love-journal.txt";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-/* ---------- ROUTER ---------- */
-
-const STORAGE_KEY = "become-magnetic-to-love-v1";
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
-}
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) state = { ...state, ...JSON.parse(raw) };
-  } catch (e) { /* corrupted or unavailable, start fresh */ }
+  let t = "BECOME MAGNETIC TO LOVE\nMy Journal, " + state.name + "\n\n";
+  STEPS.forEach(s => { const a = state.stepJournal[s.id]; if (a && a.some(x => x.trim())) { t += "== Step " + s.num + ": " + s.title + " ==\n"; s.prompts.forEach((q, i) => t += q + "\n" + (a[i] || "(left blank)") + "\n\n"); } });
+  scenarios.forEach(sc => { const a = state.journal[sc.id]; if (a) { t += "== " + sc.title + " ==\n"; sc.journalPrompts.forEach((q, i) => t += q + "\n" + (a[i] || "(left blank)") + "\n\n"); } });
+  if (state.cardJournal.length) { t += "== Card Pulls ==\n"; state.cardJournal.forEach(e => t += '"' + e.card + '"\n' + (e.response || "(left blank)") + "\n\n"); }
+  const url = URL.createObjectURL(new Blob([t], { type: "text/plain" }));
+  const a = document.createElement("a"); a.href = url; a.download = "my-magnetic-love-journal.txt"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
 }
 
 function render() {
-  saveState();
-  if (state.screen === "name") return renderName();
-  if (state.screen === "roadmap") return renderRoadmapHub();
-  if (state.screen === "scenario") return renderScenario();
-  if (state.screen === "scenarioClosing") return renderScenarioClosing();
-  if (state.screen === "roadmapJournal") return renderRoadmapJournal();
-  if (state.screen === "cards") return renderCards();
-  if (state.screen === "cardJournal") return renderCardJournal();
-  if (state.screen === "learn") return renderLearn();
-  if (state.screen === "breathe") return renderBreathe();
-  if (state.screen === "journal") return renderJournalTab();
+  if (!state.name) return renderWelcome();
+  if (state.tab === "home") return state.view === "checkin" ? renderCheckin() : renderHome();
+  if (state.tab === "path") return renderPath();
+  if (state.tab === "practice") return renderPractice();
+  if (state.tab === "cards") return renderCards();
+  if (state.tab === "breathe") return renderBreathe();
+  if (state.tab === "journal") return renderJournal();
 }
 
-loadState();
-render();
-</script>
+load(); render();
 
-<!--
-  BUILD NOTES:
-  Single-file vanilla HTML/CSS/JS, no build step, no dependencies.
-  Ready to deploy as-is on GitHub Pages. Rename to index.html at the
-  root of its folder/repo and GitHub Pages will serve it automatically.
-  To edit content: scenario copy, card pull messages, and classroom
-  links all live in the DATA section near the top of the script.
--->
+</script>
 </body>
 </html>
