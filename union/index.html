@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Inner Union Sanctuary</title>
+<meta name="description" content="Your beginner's guide to inner union: a gift from Luana Spirits to help you integrate your reading, soothe your heart and come home to love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a0a20; --plum: #2a1233; --plum2: #3d1f47; --plum3: #5b2f6b; --violet: #8b5fa8;
+    --lav: #c9b3d9; --gold: #c9a55f; --gold2: #e3c27f; --text: #efe4f3; --soft: #bfaec8;
+    --line: rgba(227,194,127,.22); --card: rgba(48,22,58,.9);
+    --serif: 'Playfair Display', Georgia, serif; --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { background: var(--bg); }
+  body { margin: 0; font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.7; color: var(--text);
+    background: radial-gradient(ellipse at 20% 0%, #4a2458 0%, var(--plum) 40%, var(--bg) 100%) fixed var(--bg); min-height: 100vh; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: tw 4s infinite ease-in-out; }
+  @keyframes tw { 0%,100% { opacity: .15 } 50% { opacity: .85 } }
+  a { color: var(--gold2); }
+  b, strong { font-weight: 500; color: var(--gold2); }
+  em { font-family: var(--serif); font-style: italic; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(30px, 6.5vw, 40px); line-height: 1.15; }
+  h2 em { color: var(--gold2); }
+  h3 { font-size: 20px; color: var(--gold2); line-height: 1.35; }
+  p { margin: 0; }
+  :focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; border-radius: 8px; }
+  .wrap { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .soft { color: var(--soft); }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(26,10,32,.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; flex-direction: column; gap: 8px; padding-block: 10px; }
+  .top .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .brand { font-family: var(--serif); font-size: 16px; color: var(--gold2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .help { flex: 0 0 auto; font: inherit; font-size: 13.5px; font-weight: 500; color: var(--bg); background: var(--gold2); border: 0; border-radius: 30px; padding: 7px 14px; cursor: pointer; }
+  .steps { display: flex; gap: 5px; }
+  .steps button { flex: 1; height: 6px; border-radius: 6px; border: 0; padding: 0; background: rgba(201,179,217,.22); cursor: pointer; }
+  .steps button.seen { background: var(--violet); }
+  .steps button.on { background: var(--gold2); }
+  .where { font-size: 12.5px; color: var(--soft); }
+
+  /* chapter */
+  main { padding-block: 30px 140px; }
+  .ch { display: none; flex-direction: column; gap: 22px; animation: in .4s ease; }
+  .ch.on { display: flex; }
+  .nojs .ch { display: flex; margin-bottom: 70px; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .chip { align-self: flex-start; font-size: 12.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold2); border: 1px solid var(--line); border-radius: 30px; padding: 4px 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 22px; display: flex; flex-direction: column; gap: 12px; }
+  .glow { background: linear-gradient(160deg, var(--plum2), rgba(91,47,107,.35)); border-color: rgba(227,194,127,.45); }
+  .say { font-family: var(--serif); font-style: italic; color: var(--gold2); font-size: 19px; line-height: 1.5; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 500; font-size: 16px; color: #fff; text-decoration: none; cursor: pointer; border: 0; border-radius: 40px; padding: 14px 28px; background: linear-gradient(135deg, var(--gold), var(--violet)); min-height: 48px; }
+  .btn.ghost { background: transparent; border: 1px solid var(--gold2); color: var(--gold2); }
+  .btn.sm { padding: 9px 18px; font-size: 14.5px; min-height: 40px; }
+  .btn:disabled { opacity: .6; cursor: default; }
+
+  /* cover */
+  .cover { text-align: center; align-items: center; padding-top: 20px; }
+  .moon { width: 74px; height: 74px; border-radius: 50%; border: 1px solid var(--gold2); display: grid; place-items: center; font-size: 30px; color: var(--gold2); box-shadow: 0 0 50px rgba(227,194,127,.18); }
+  .portrait { width: min(200px, 56%); height: auto; aspect-ratio: 600/720; object-fit: cover; border-radius: 200px 200px 22px 22px; border: 1px solid var(--gold2); box-shadow: 0 0 60px rgba(227,194,127,.2); display: block; }
+  .avatar { flex: 0 0 auto; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold2); box-shadow: 0 0 40px rgba(227,194,127,.18); }
+  .cover h1 { font-size: clamp(40px, 10vw, 62px); line-height: 1.05; }
+  .cover h1 em { display: block; color: var(--gold2); }
+  .cover .tag { font-family: var(--serif); font-style: italic; color: var(--lav); font-size: 20px; max-width: 30ch; }
+  .map { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; width: 100%; }
+  .map li button { width: 100%; display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; text-align: left; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+  .map li button:hover { border-color: var(--gold2); }
+  .map .n { width: 34px; height: 34px; border-radius: 50%; background: var(--plum3); color: var(--gold2); display: grid; place-items: center; font-family: var(--serif); }
+  .map .t { font-size: 16px; line-height: 1.3; }
+  .map .t small { display: block; color: var(--soft); font-size: 13.5px; }
+  .map .ok { color: var(--gold2); font-size: 14px; }
+
+  /* truths */
+  .truths { display: grid; gap: 10px; }
+  .truth { width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+  .truth .h { display: flex; justify-content: space-between; gap: 12px; font-family: var(--serif); font-size: 19px; color: var(--gold2); line-height: 1.35; }
+  .truth .h::after { content: "+"; font-family: var(--sans); color: var(--lav); }
+  .truth[aria-expanded=true] { border-color: var(--gold2); background: rgba(227,194,127,.06); }
+  .truth[aria-expanded=true] .h::after { content: "\2013"; }
+  .truth .b { display: none; color: var(--text); font-size: 16px; }
+  .truth[aria-expanded=true] .b { display: block; }
+  .count { font-size: 14px; color: var(--soft); }
+
+  /* question picker */
+  .qs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .qs button { font: inherit; font-size: 15px; color: var(--text); background: rgba(26,10,32,.55); border: 1px solid var(--line); border-radius: 30px; padding: 8px 15px; cursor: pointer; text-align: left; }
+  .qs button[aria-pressed=true] { background: var(--gold2); color: var(--bg); border-color: var(--gold2); font-weight: 500; }
+  #answer h3 { font-size: 22px; }
+
+  /* days */
+  .daytabs { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; }
+  .daytabs button { font: inherit; font-size: 12px; color: var(--soft); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 0 6px; cursor: pointer; line-height: 1.2; }
+  .daytabs button b { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; color: var(--text); }
+  .daytabs button.done { background: var(--plum3); }
+  .daytabs button.done b::after { content: " ✓"; font-size: 12px; color: var(--gold2); }
+  .daytabs button[aria-pressed=true] { border-color: var(--gold2); box-shadow: 0 0 0 1px var(--gold2) inset; }
+  .practice { background: rgba(26,10,32,.5); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .practice ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .lbl { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold2); font-weight: 500; }
+  textarea, input[type=text], input[type=email] { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: rgba(26,10,32,.6); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+  textarea:focus, input:focus { outline: none; border-color: var(--gold2); }
+  ::placeholder { color: var(--soft); opacity: .7; }
+  .saved { font-size: 13px; color: var(--soft); min-height: 18px; }
+
+  /* video */
+  .video { position: relative; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(circle at 30% 30%, var(--plum3), var(--plum2) 60%, var(--bg)); }
+  .video iframe, .video > button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video > button { cursor: pointer; background: transparent center/cover no-repeat; padding: 0; }
+  .video .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 66px; height: 66px; border-radius: 50%; border: 1.5px solid var(--gold2); background: rgba(26,10,32,.65); display: grid; place-items: center; }
+  .video .play::before { content: ""; border-left: 19px solid var(--gold2); border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px; }
+  ul.marks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  ul.marks li { padding-left: 26px; position: relative; }
+  ul.marks li::before { content: "\2726"; position: absolute; left: 0; color: var(--gold2); font-size: 13px; top: 3px; }
+
+  /* tools */
+  .tools { display: grid; gap: 10px; }
+  .tool { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; padding: 15px 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+  .tool:hover { border-color: var(--gold2); }
+  .tool .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--plum3); color: var(--gold2); display: grid; place-items: center; font-size: 18px; }
+  .tool .v { display: block; font-family: var(--serif); font-size: 18px; color: #fff; line-height: 1.3; }
+  .tool .d { display: block; font-size: 14.5px; color: var(--soft); }
+
+  /* form */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { color: var(--lav); font-size: 15.5px; }
+  .row2 { display: grid; gap: 14px; }
+  @media (min-width: 560px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--soft); }
+  .check input { margin-top: 6px; accent-color: var(--gold2); width: 17px; height: 17px; flex: 0 0 auto; }
+  .err { color: #f3a3b8; font-size: 14.5px; min-height: 18px; }
+  .hp { position: absolute; left: -9999px; }
+
+  /* bottom nav */
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(26,10,32,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+    padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  .nav .in { max-width: 680px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .nav .back { background: transparent; border: 1px solid var(--line); color: var(--soft); }
+  .nav .back[hidden] { display: inline-flex; visibility: hidden; }
+  .nojs .nav, .nojs .steps { display: none; }
+  body.lead .only-client, body:not(.lead) .only-lead { display: none !important; }
+
+  footer { position: relative; z-index: 1; text-align: center; color: var(--soft); font-size: 13px; padding: 0 20px 120px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  footer .fine { max-width: 60ch; line-height: 1.6; font-size: 12.5px; }
+</style>
+</head>
+<body class="nojs">
+<div id="stars" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <span class="brand">☾ The Inner Union Sanctuary</span>
+      <button class="help" type="button" data-go="8">Get support from Luana</button>
+    </div>
+    <div class="steps" id="steps" role="tablist" aria-label="Chapters"></div>
+    <span class="where" id="where"></span>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- 0 COVER -->
+  <section class="ch cover" data-name="Welcome" data-sub="Start here">
+    <img class="portrait" src="luana-gift.jpg" alt="Luana holding out a clear quartz crystal" width="600" height="720">
+    <span class="chip only-client" style="align-self:center">A gift for you, from Luana</span>
+    <span class="chip only-lead" style="align-self:center">Your free guide from Luana</span>
+    <h1 class="only-client">Your beginner's guide to <em>inner union</em></h1>
+    <h1 class="only-lead">7 Days to <em>Inner Union</em></h1>
+    <p class="tag">Everything I wish someone had handed me on my own path, made simple, in one place.</p>
+    <div class="card glow" style="text-align:left">
+      <p class="only-client">Welcome, beautiful soul. Thank you for trusting me with your reading. 💜</p>
+      <p class="only-client">A reading can stir up a lot: relief, hope, new questions, old feelings. I didn't want you to sit with that alone, so I made you this guide. It's yours to keep, free, for as long as you need it.</p>
+      <p class="only-lead">Welcome, beautiful soul. I'm so glad you found me. 💜</p>
+      <p class="only-lead">If you're here, your heart is probably carrying a lot right now: a connection you can't stop thinking about, mixed signals, or a pull you can't explain. This guide is your beginner's manual for coming home to yourself, one gentle day at a time. It's yours to keep, free, for as long as you need it.</p>
+      <p class="lbl" style="margin-top:6px">How to use it</p>
+      <ul class="marks">
+        <li><b>Bookmark this page</b> or add it to your home screen.</li>
+        <li><b>Go one chapter at a time.</b> Tap Next at the bottom.</li>
+        <li><b>Come back daily</b> for your 7-day practice.</li>
+        <li><b>Need support?</b> Tap the gold button at the top anytime and write to me. I read every message.</li>
+      </ul>
+    </div>
+    <p class="lbl" style="align-self:flex-start">What's inside</p>
+    <ol class="map" id="map"></ol>
+  </section>
+
+  <!-- 1 STORY -->
+  <section class="ch" data-name="Meet your guide" data-sub="My story">
+    <span class="chip">Chapter 1 · Meet your guide</span>
+    <div style="display:flex;align-items:center;gap:18px"><img class="avatar" src="luana-story.jpg" alt="Luana smiling" width="560" height="560"><h2>I've been <em>where you are.</em></h2></div>
+    <div class="card">
+      <p>I'm Luana. I was born logical. Intuition found me later, through experiences I couldn't explain away, and those experiences led me to become a psychic and tarot reader. Since 2019 I've done more than 4,000 readings, mostly for women who love deeply and are trying to make sense of a connection that changed them.</p>
+      <p>But my real training was my own heart.</p>
+    </div>
+    <div class="card">
+      <h3>The dark night</h3>
+      <p>I went through years of a dark night of the soul. I had a catalyst connection that felt like everything, until I realized he wasn't mirroring my soul. He was mirroring an old version of me, the version that still believed love had to be earned, waited for and decoded.</p>
+    </div>
+    <div class="card">
+      <h3>The turning point</h3>
+      <p>When I met my husband, it was different. There was love, safety, so much in common, and things actually moved in the physical world. And still, we went through a year and eight months of on-and-off separation across international borders.</p>
+      <p>Today we're married. What changed everything wasn't waiting harder. It was coming home to myself.</p>
+    </div>
+    <div class="card glow">
+      <p class="say">"Loving someone shouldn't feel like a waiting game. Real union is something you both actively choose."</p>
+      <p>That's my mission now: to help you feel safe in love, starting with yourself, so the love you call in can actually meet you there.</p>
+    </div>
+  </section>
+
+  <!-- 2 TRUTHS -->
+  <section class="ch" data-name="The 5 basics" data-sub="Truths about union">
+    <span class="chip">Chapter 2 · The basics</span>
+    <h2>5 truths about union <em>no one told you</em></h2>
+    <p class="soft">Tap each one to open it. These are the shifts I see change everything, in readings and in my own life.</p>
+    <div class="truths" id="truths"></div>
+    <p class="count" id="tcount">0 of 5 opened</p>
+  </section>
+
+  <!-- 3 QUESTIONS -->
+  <section class="ch" data-name="Your questions" data-sub="Answered honestly">
+    <span class="chip">Chapter 3 · Understand what you're feeling</span>
+    <h2>Pick the question <em>on your heart.</em></h2>
+    <p class="soft">These are the questions I hear most in readings. Every connection is different, so take what resonates and leave the rest.</p>
+    <div class="qs" id="qs" role="group" aria-label="Questions"></div>
+    <div class="card glow" id="answer" aria-live="polite"></div>
+  </section>
+
+  <!-- 4 PATH -->
+  <section class="ch" data-name="7-day practice" data-sub="10 minutes a day">
+    <span class="chip">Chapter 4 · Your daily practice</span>
+    <h2>The 7-day <em>Inner Union Path</em></h2>
+    <p class="soft">One gentle practice a day. Pick your day below. Your journal answers save on this device only.</p>
+    <div class="daytabs" id="daytabs" role="group" aria-label="Choose a day"></div>
+    <div class="card" id="day"></div>
+  </section>
+
+  <!-- 5 MEDITATION -->
+  <section class="ch" data-name="Meditation" data-sub="Violet Flame healing">
+    <span class="chip">Chapter 5 · Your healing meditation</span>
+    <h2>Violet Flame <em>Twin Flame Healing</em></h2>
+    <p class="soft">Come back to this whenever your heart feels heavy. The Violet Flame gently transmutes heavy, old energy back into light, and opens space for what you want to call in.</p>
+    <div class="video" id="video"><button type="button" id="playVid" aria-label="Play the Violet Flame Twin Flame Healing Meditation" style="background-image:url('https://i.ytimg.com/vi/Fo3xAU_QVV0/hqdefault.jpg')"><span class="play"></span></button></div>
+    <div class="card">
+      <span class="lbl">Before you press play</span>
+      <ul class="marks">
+        <li>Find a quiet spot, and use headphones if you can.</li>
+        <li>Lie down or sit comfortably, and let yourself be held.</li>
+        <li>Afterwards, write down anything you saw, felt or heard. It often holds a message.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 TOOLKIT -->
+  <section class="ch" data-name="Toolkit" data-sub="Extra free support">
+    <span class="chip">Chapter 6 · Your toolkit</span>
+    <h2>For the days you <em>need a little more</em></h2>
+    <p class="soft">Each one is free. Pick the one that matches how you feel today.</p>
+    <div class="tools">
+      <a class="tool" href="https://resources.luanaspirits.com/trigger-recovery-roadmap-2226/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">✦</span><span><span class="v">I just got triggered</span><span class="d">The Trigger Recovery Roadmap: come back to yourself, step by step.</span></span></a>
+      <a class="tool" href="https://resources.luanaspirits.com/detach-with-love-toolkit-5437/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">☾</span><span><span class="v">I can't stop holding on</span><span class="d">The Detach With Love Toolkit: release attachment without closing your heart.</span></span></a>
+      <a class="tool" href="https://resources.luanaspirits.com/the-mirroring-trap-freebie-9-21-2026/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">◐</span><span><span class="v">The mixed signals are confusing me</span><span class="d">The Mirroring Trap: why they hook you, and how to step out of the loop.</span></span></a>
+      <a class="tool" href="https://freebies.luanaspirits.com/soul-connection-quiz/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">♡</span><span><span class="v">What even is this connection?</span><span class="d">The Soul Connection Quiz: twin flame, soulmate or catalyst?</span></span></a>
+    </div>
+  </section>
+
+  <!-- 7 NEXT STEPS -->
+  <section class="ch" data-name="Your next steps" data-sub="Where to go from here">
+    <span class="chip">Chapter 7 · Your next steps</span>
+    <div style="display:flex;align-items:center;gap:18px"><img class="avatar" src="luana-heart.jpg" alt="Luana with her hand on her heart" width="560" height="560"><h2>You've got <em>the manual.</em> Here's your map.</h2></div>
+    <div class="card">
+      <span class="lbl">Every day</span>
+      <p>Come back for your <b>7-day practice</b>. Ten minutes is enough. Consistency matters more than intensity.</p>
+      <button class="btn ghost sm" type="button" data-go="4" style="align-self:flex-start">Go to today's practice</button>
+    </div>
+    <div class="card">
+      <span class="lbl">When your heart feels heavy</span>
+      <p>Press play on the <b>Violet Flame meditation</b>, or open the toolkit card that matches how you feel.</p>
+      <button class="btn ghost sm" type="button" data-go="5" style="align-self:flex-start">Open the meditation</button>
+    </div>
+    <div class="card glow">
+      <span class="lbl">When you want support</span>
+      <p><b>Write to me.</b> Share how the week felt, what shifted and what still feels heavy. I read every message personally and reply by email.</p>
+      <button class="btn" type="button" data-go="8" style="align-self:flex-start">Write to Luana →</button>
+    </div>
+    <div class="card only-lead">
+      <span class="lbl">When you want clarity on your own connection</span>
+      <p>This guide gives you the patterns. If you ever feel called to know what's happening in <em>your</em> connection, I'd love to read for you. My <b>First Light Reading</b> is a gentle, no-tools psychic reading on one question that's on your heart, and as a thank you for joining me here, it's yours at my subscriber rate.</p>
+      <p class="soft" style="font-size:15px">Only if it feels right. Every reading is a healing session in itself, and the choice is always yours.</p>
+      <a class="btn ghost sm" href="https://stan.store/LuanaSpirits/p/the-first-light-reading" target="_blank" rel="noopener" style="align-self:flex-start">See the First Light Reading · CA$55</a>
+    </div>
+  </section>
+
+  <!-- 8 FORM -->
+  <section class="ch" data-name="Get support" data-sub="Write to Luana" id="support">
+    <span class="chip">Get support</span>
+    <h2>Reflect <em>with me</em></h2>
+    <p class="soft">Tell me how this week felt. There's no right or wrong answer. I'll read it personally and reply to you by email.</p>
+    <form class="card glow" id="form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="f-name">Your first name</label><input type="text" id="f-name" name="name" autocomplete="given-name"></div>
+        <div class="field"><label for="f-email">Your email</label><input type="email" id="f-email" name="email" autocomplete="email"></div>
+      </div>
+      <div class="field"><label for="f-1">How are you feeling after <span class="only-client">your reading and </span>this guide?</label><textarea id="f-1" name="How they're feeling"></textarea></div>
+      <div class="field"><label for="f-2">What was the biggest shift or realization you had?</label><textarea id="f-2" name="Biggest shift"></textarea></div>
+      <div class="field"><label for="f-3">What still feels heavy on your heart?</label><textarea id="f-3" name="Still feels heavy"></textarea></div>
+      <div class="field"><label for="f-4">What kind of support would help you most right now?</label><textarea id="f-4" name="Support that would help"></textarea></div>
+      <label class="check"><input type="checkbox" id="f-journal" checked> Include my 7-day journal answers so Luana can see the full picture.</label>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" id="send" style="align-self:flex-start">Send to Luana 💜</button>
+    </form>
+    <div class="card glow" id="thanks" hidden style="text-align:center;align-items:center">
+      <div class="moon" aria-hidden="true">☾</div>
+      <h3>Thank you, beautiful soul.</h3>
+      <p>Your reflections are on their way to me. I'll read them personally and reply by email. Keep coming back to this sanctuary whenever you need it.</p>
+      <p class="say">With so much love, Luana 💜</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Luana Spirits · <a href="https://www.youtube.com/@luanaspirits/" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@luanaspirits" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/luanaspirits" target="_blank" rel="noopener">Instagram</a></span>
+  <p class="fine">This guide is for spiritual guidance, personal growth and reflection only. It is not a substitute for therapy or medical, psychological, legal or financial advice. If you're in crisis, please reach out to a local professional or emergency service.</p>
+  <p class="fine">&copy; 2026 Luana Spirits Consulting. All rights reserved.</p>
+</footer>
+
+<nav class="nav" aria-label="Chapter navigation">
+  <div class="in">
+    <button class="btn back sm" type="button" id="back">← Back</button>
+    <button class="btn" type="button" id="next">Begin →</button>
+  </div>
+</nav>
+
+<script>
+{
+  document.body.classList.remove('nojs');
+  const LEAD = !/[?&]for=client/.test(location.search);
+  if (LEAD) { document.body.classList.add('lead'); document.title = '7 Days to Inner Union'; document.querySelector('.brand').textContent = '☾ 7 Days to Inner Union'; }
+  const KEY = 'ius-v1';
+  let st = { done: {}, notes: {}, seen: {}, ch: 0, day: 1, opened: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) st = Object.assign(st, s); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const $ = id => document.getElementById(id);
+
+  const TRUTHS = [
+    ['Union is a frequency, not a person.', 'Divine union is manifested through the frequency of unconditional self-love. It isn\'t about fixing yourself or chasing someone. It\'s about becoming anchored in love, so a relationship that mirrors that love can meet you in the physical world.'],
+    ['Separation isn\'t a punishment.', 'Separation is a state of consciousness: the old belief that "they don\'t see me, they don\'t feel me, and love isn\'t safe." It lives in the nervous system and shows up as chasing, overexplaining, shutting down or pulling away. It\'s not proof that it isn\'t meant to be, and you don\'t have to suffer to earn love. It\'s healable.'],
+    ['Safety is the gateway.', 'Your body decides what feels safe enough to receive. When you\'re in survival mode, even the love you want can feel unsafe. That\'s why calming your nervous system does more than any manifestation technique ever could.'],
+    ['You\'re not earning love. You\'re allowing it.', 'You don\'t have to be fully healed before love can come. Every time you heal a hurt, you open up to love from yourself, and that same place is now open to receive love from others. Healing is opening what was shut, so love can land.'],
+    ['Letting go isn\'t giving up.', 'Letting go of a person, an outcome or a timeline isn\'t giving up on that love. It\'s choosing the highest timeline of that love: one that feels clear, safe and reciprocal, instead of lowering your energy to meet someone where they\'re stuck.']
+  ];
+
+  const QS = [
+    ['Does he feel the same way I do?', ['In most connections I read, the feelings are there on both sides on a soul level. But he may process them very differently, through fear, logic, distraction or avoidance.', 'Feeling something isn\'t the same as showing up for it. The question that brings you peace isn\'t "does he feel it?" It\'s "is he choosing it, in the physical, in a way that feels safe for me?" Your feelings are valid whether or not his match them right now.']],
+    ['He asked for space. Is he leaving?', ['Sometimes space is the nervous system protecting itself when a connection feels very intense. Sometimes it\'s a real goodbye. You won\'t find the answer by decoding every sign. You\'ll see it in how he shows up in the physical over time.', 'In the meantime, let his space become your space. Don\'t put your life on pause. Fill your days with the things and people that make you feel like yourself.']],
+    ['Twin flame or karmic?', ['The label matters way less than you think. You can have a twin flame with unhealed patterns. That\'s very normal, and they have the choice to heal them.', 'A twin flame who is choosing will choose to grow with you, and the connection will harmonize in the physical 3D world. A karmic keeps you in the same loop. So watch how they\'re showing up and whether they\'re growing with you. You deserve a connection that feels lighter, not one you\'re constantly decoding.']],
+    ['Why do I miss him if he\'s not good for me?', ['Nothing is wrong with you. Your emotions aren\'t run by logic. You can care about someone, feel their potential, remember the good times and still feel longing and familiarity.', 'That doesn\'t cancel your intuition telling you it isn\'t healthy anymore. Meet the missing with lots of self-love and self-compassion, and connect with healthy people who really see you. There isn\'t a shortage of connection and love.']],
+    ['He\'s with someone else. Was it real?', ['It can be real and still not be your path right now. Every connection is different, and only you can feel what is true for you.', 'What another person in his life shows you is where he is, not what you\'re worth. Bring the focus back to you: what does love in your own life look like this week, in the physical, not in the future or a memory?']],
+    ['Why does he keep popping up?', ['His name everywhere, dreams, songs, little reminders. Often it\'s your own energy completing the cycle, a reminder of the lesson, not an instruction to reach out.', 'Next time it happens, notice the feeling it brings up. That feeling is the part of you asking for love, and you can give it that love yourself.']],
+    ['Isn\'t manifesting union just chasing?', ['Chasing comes from fear and lack. Manifesting comes from embodying the love now. Check how it feels in your body: gripping, or open?', 'You can want union and still be whole without it. That wholeness is actually what makes you magnetic.']],
+    ['Do I have to keep healing forever?', ['If you\'re tired of hearing "just keep healing," I understand. You\'re not broken, and you\'re not behind.', 'You don\'t have to be fully healed before love can come. You\'re not attaining or achieving love. You\'re allowing it to flow into your life, because you always deserved it.']],
+    ['If I let go, am I giving up on us?', ['You can let go of him and not give up on that love. Both can be true.', 'Holding on tighter often means lowering your energy to meet someone where they\'re stuck. Letting go means choosing love that feels clear, safe and reciprocal, the love that meets your needs now. It\'s a shift from chasing energy to receiving energy.']],
+    ['What if I end up alone?', ['That thought feels like truth, but it\'s fear wearing a calendar. You\'re calling in something you haven\'t experienced before, so of course part of you is afraid.', 'When the thought pops up, reassure it lovingly: "I can totally see why you\'re afraid of that. It makes sense. But I know you deserve this. I believe in us." This desire is rooted in remembrance of what a healthy union feels like. It\'s not fantasy.']],
+    ['Is it intuition or anxiety?', ['Intuition usually feels calm and quiet, even when it tells you something hard. Anxiety feels loud, urgent and repetitive, and it wants an answer right now.', 'If you notice yourself spiralling, come back to your body first (Day 1 of the practice is perfect for this). Then ask again from a calmer place, and notice what answer feels steady.']]
+  ];
+
+  const DAYS = [
+    ['Come home to your body', 'Safety first', 'Before anything else, your body needs to know it\'s safe. When your nervous system is in survival mode, love can feel unsafe, even the love you want. Today is just about coming home to your body.', ['Place one hand on your heart and one on your belly.', 'Breathe in for 4, hold for 4, and breathe out slowly for 6. Repeat 5 times.', 'Feel your feet on the floor and the weight of your body being held.', 'Say to yourself, softly:'], 'You\'re safe now. I\'m here. I\'ve got you.', 'Where in my body do I feel this connection the most? What does that part of me need right now?'],
+    ['Meet the younger you', 'Inner child', 'So many of our patterns in love begin long before our first relationship. The little girl inside you learned what love felt like from the people around her. Today you get to give her what she needed.', ['Close your eyes and picture yourself as a little girl.', 'Notice how old she is, what she\'s wearing and how she\'s feeling.', 'Ask her: what do you need from me?', 'Listen, then tell her what she needed to hear back then.'], 'You were always enough. I\'m not going anywhere.', 'What did little me need to feel loved and safe? How can I give her a little of that today?'],
+    ['Notice your pattern', 'Separation patterns', 'Separation shows up as protective patterns: chasing, overexplaining, people-pleasing, pulling away or shutting down. They aren\'t flaws. They\'re ways your nervous system learned to protect you. Today we just notice, with no judgement.', ['Read the list of patterns above slowly.', 'Notice which one makes your chest tighten a little. That\'s probably yours.', 'Remember a recent moment you did it, and what you were afraid of.', 'Put a hand on your heart and thank that pattern for trying to protect you.'], 'Thank you for protecting me. I\'m safe enough to try something new.', 'Which pattern do I fall into most? What am I really afraid of when I do it?'],
+    ['Feel your in-union self', 'Embodiment', 'Union is embodied before it appears in the physical. Your in-union self already exists. You\'re not pretending or wishing. You\'re remembering how love feels in your body, so that feeling can guide your choices.', ['Close your eyes and imagine an ordinary day, a few years from now, in a loving, safe relationship.', 'Notice the small things: how you wake up, how you\'re spoken to, how calm your body feels.', 'Let the feeling spread through your chest, belly and shoulders. Stay with it for a few breaths.', 'Open your eyes and ask: what would she do today?'], 'This feeling is already mine.', 'How does my in-union self feel, think and move through her day? What is one thing she would do today that I can do too?'],
+    ['Release with the Violet Flame', 'Letting go', 'Today is a release day. Old stories, timelines and identities can quietly keep us looping. The Violet Flame gently transmutes heavy energy back into light, so there\'s room for something new.', ['Play the Violet Flame meditation (Chapter 5).', 'As you listen, offer into the flame one story you\'re ready to stop carrying, like "love always leaves" or "I have to earn it."', 'Afterwards, sit for a moment and notice how your body feels.', 'Write down anything you saw, felt or heard.'], 'I release what no longer serves me, and I make space for love.', 'What story about love am I ready to release? What do I want to believe instead?', 5],
+    ['Practise receiving', 'From over-giver to receiver', 'So many beautiful souls are amazing at giving and find it really hard to receive. If you\'re always the one holding the connection together, today is about letting love come back to you.', ['Choose one small act of receiving: accept a compliment without deflecting, let someone help you, or rest without earning it.', 'Notice any discomfort that comes up, and breathe through it.', 'Treat yourself the way you treat the people you love most, in one small way.', 'Before bed, notice how it felt to receive.'], 'I\'m allowed to receive. I don\'t have to earn love.', 'Where am I carrying all the weight? What would it feel like to let some of it go?'],
+    ['Choose yourself, choose love', 'Integration', 'You made it to Day 7. Choosing yourself isn\'t giving up on love. It\'s choosing the highest version of love, starting with how you treat yourself.', ['Read back through your journal answers from this week.', 'Write three promises to yourself about how you\'ll love and protect your heart.', 'Say them out loud, with your hand on your heart.', 'Then send me your reflections. I would love to read them.'], 'I\'m not going to abandon myself anymore. How I feel matters.', 'My three promises to myself are…', 8]
+  ];
+
+  const CH = [...document.querySelectorAll('.ch')];
+  const N = CH.length;
+
+  /* stepper + map */
+  $('steps').innerHTML = CH.map((c, i) => `<button type="button" role="tab" aria-label="${c.dataset.name}" data-go="${i}"></button>`).join('');
+  $('map').innerHTML = CH.slice(1).map((c, i) => `<li><button type="button" data-go="${i + 1}"><span class="n">${i + 1 < 8 ? i + 1 : '♡'}</span><span class="t">${c.dataset.name}<small>${c.dataset.sub}</small></span><span class="ok" data-ok="${i + 1}"></span></button></li>`).join('');
+
+  function show(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    st.ch = i; st.seen[i] = 1; save();
+    CH.forEach((c, k) => c.classList.toggle('on', k === i));
+    [...$('steps').children].forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('seen', !!st.seen[k] && k !== i); b.setAttribute('aria-selected', k === i); });
+    document.querySelectorAll('[data-ok]').forEach(e => e.textContent = st.seen[e.dataset.ok] ? '✓' : '');
+    $('where').textContent = i === 0 ? 'Welcome' : (i < 8 ? `Chapter ${i} of 7 · ${CH[i].dataset.name}` : 'Get support');
+    $('back').hidden = i === 0;
+    const nx = $('next');
+    nx.hidden = i === N - 1;
+    nx.textContent = i === 0 ? 'Begin →' : i === 7 ? 'Write to Luana →' : `Next: ${CH[i + 1].dataset.name} →`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) show(+g.dataset.go); });
+  $('next').addEventListener('click', () => show(st.ch + 1));
+  $('back').addEventListener('click', () => show(st.ch - 1));
+
+  /* truths */
+  $('truths').innerHTML = TRUTHS.map((t, i) => `<button type="button" class="truth" aria-expanded="${!!st.opened[i]}" data-t="${i}"><span class="h">${i + 1}. ${t[0]}</span><span class="b">${t[1]}</span></button>`).join('');
+  const tc = () => $('tcount').textContent = Object.keys(st.opened).length === 5 ? 'All 5 opened ✓ Tap Next to continue.' : `${Object.keys(st.opened).length} of 5 opened`;
+  $('truths').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); if (o) st.opened[b.dataset.t] = 1; save(); tc(); });
+  tc();
+
+  /* questions */
+  $('qs').innerHTML = QS.map((q, i) => `<button type="button" aria-pressed="false" data-q="${i}">${q[0]}</button>`).join('');
+  function pickQ(i) {
+    [...$('qs').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    $('answer').innerHTML = `<h3>${QS[i][0]}</h3>` + QS[i][1].map(p => `<p>${p}</p>`).join('') + `<p class="soft" style="font-size:15px">Want my eyes on your situation? <a href="#support" data-go="8">Write to me</a> and I'll reply personally.</p>`;
+  }
+  $('qs').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) pickQ(+b.dataset.q); });
+  pickQ(0);
+
+  /* days */
+  function tabs() { $('daytabs').innerHTML = DAYS.map((d, i) => `<button type="button" data-d="${i + 1}" aria-pressed="${st.day === i + 1}" class="${st.done[i + 1] ? 'done' : ''}">Day<b>${i + 1}</b></button>`).join(''); }
+  function day(n) {
+    st.day = n; save(); tabs();
+    const d = DAYS[n - 1], done = !!st.done[n];
+    $('day').innerHTML = `<span class="lbl">Day ${n} · ${d[1]}</span><h3 style="font-size:24px">${d[0]}</h3><p>${d[2]}</p>
+      <div class="practice"><span class="lbl">Today's practice</span><ol>${d[3].map(s => `<li>${s}</li>`).join('')}</ol><p class="say">"${d[4]}"</p>
+      ${d[6] === 5 ? '<button class="btn ghost sm" type="button" data-go="5" style="align-self:flex-start">Open the meditation</button>' : ''}</div>
+      <div class="field"><span class="lbl">Journal</span><label for="jn" style="color:var(--lav)">${d[5]}</label><textarea id="jn" placeholder="Write freely. This stays on your device."></textarea><span class="saved" id="sv"></span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn sm" id="mark">${done ? '✓ Day ' + n + ' complete' : 'Mark Day ' + n + ' complete'}</button>
+      ${d[6] === 8 ? '<button class="btn ghost sm" type="button" data-go="8">Send my reflections →</button>' : ''}</div>`;
+    const ta = $('jn'); ta.value = st.notes[n] || ''; let t;
+    ta.addEventListener('input', () => { st.notes[n] = ta.value; clearTimeout(t); t = setTimeout(() => { save(); $('sv').textContent = 'Saved on this device'; }, 400); });
+    $('mark').addEventListener('click', () => { st.done[n] = !st.done[n]; save(); if (st.done[n] && n < 7) day(n + 1); else day(n); });
+  }
+  $('daytabs').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) day(+b.dataset.d); });
+  let first = 1; while (first < 7 && st.done[first]) first++;
+  day(st.day && !st.done[st.day] ? st.day : first);
+
+  /* video */
+  $('playVid').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/Fo3xAU_QVV0?autoplay=1&rel=0';
+    f.title = 'Violet Flame Twin Flame Healing Meditation';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    $('video').replaceChildren(f);
+  });
+
+  /* form */
+  const form = $('form'), err = $('err');
+  form.addEventListener('input', () => err.textContent = '');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const fN = $('f-name'), fE = $('f-email'), name = fN.value.trim(), email = fE.value.trim();
+    if (!name) { err.textContent = 'Please add your first name.'; fN.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please add a valid email so I can reply to you.'; fE.focus(); return; }
+    const data = new FormData(form);
+    data.append('_subject', (LEAD ? '7 Days to Inner Union (UNION lead) reflection from ' : 'Inner Union Sanctuary reflection from ') + name);
+    data.append('Source', LEAD ? 'UNION lead guide' : 'Reading client');
+    data.append('_template', 'box');
+    data.append('_captcha', 'false');
+    data.append('Days completed', Object.values(st.done).filter(Boolean).length + ' of 7');
+    if ($('f-journal').checked) DAYS.forEach((d, i) => { const v = (st.notes[i + 1] || '').trim(); if (v) data.append(`Day ${i + 1} journal: ${d[0]}`, v); });
+    const btn = $('send'); btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('https://formsubmit.co/ajax/luana@luanaspirits.com', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(r => { if (!r.ok) throw 0; return r.json(); })
+      .then(() => { form.hidden = true; $('thanks').hidden = false; })
+      .catch(() => { btn.disabled = false; btn.textContent = 'Send to Luana 💜'; err.textContent = 'Something went wrong sending this. Please try again, or email luana@luanaspirits.com.'; });
+  });
+
+  /* stars */
+  const s = $('stars');
+  for (let i = 0; i < 60; i++) { const d = document.createElement('div'), z = Math.random() * 2 + 1; d.className = 'star'; d.style.cssText = `width:${z}px;height:${z}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 4}s`; if (Math.random() < .2) d.style.background = '#e3c27f'; s.appendChild(d); }
+
+  show(st.ch || 0);
+}
+</script>
+</body>
+</html>
