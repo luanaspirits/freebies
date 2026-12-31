@@ -289,6 +289,12 @@
   .slot { margin: 30px 0; border: 2px dashed #7b4bc4; border-radius: 6px; padding: 18px 20px; font-size: 16px; }
   .slot b { color: var(--plum); } .slot-wrap audio, .slot-wrap iframe { width: 100%; margin: 28px 0; border: 0; } .slot-wrap iframe { aspect-ratio: 16/9; }
   footer { padding-top: 50px; } footer .fine { font-size: 13px; opacity: 1; } .email { font-family: var(--sans); font-size: 16px; }
+  .fl-soft { background: #f6e7c6; border-color: #c9a55f; align-items: flex-start; }
+  .soul { display: grid; gap: 18px; background: #ead9ea; border-radius: 6px; padding: 24px 22px; align-items: end; }
+  .soul > div { display: flex; flex-direction: column; gap: 10px; } .soul .label { font-weight: 500; font-size: 15px; color: #5b2f6b; } .soul h3 { color: #2a1233; font-size: 26px; } .soul a { padding: 8px 0; color: #5b2f6b; font-weight: 500; }
+  .soul img { width: 100%; max-width: 260px; height: auto; margin: 0 auto -24px; display: block; order: 2; }
+  @media (min-width: 680px) { .soul { grid-template-columns: 230px 1fr; } .soul img { order: 0; } }
+  .fl-card .amt small { margin-top: 12px; line-height: 1.3; font-family: var(--sans); font-size: 15px !important; }
 </style>
 </head>
 <body>
@@ -304,6 +310,7 @@
   .hero p { max-width: 42ch; font-size: 18px; }
   .hero .txt { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .hero .btn { margin-top: 18px; background: #e3c27f; color: #2a1233; }
+  .hero .alt { color: #e3c27f; padding: 12px 0; font-size: 17px; }
   .hero .me { position: relative; align-self: end; justify-self: center; width: min(100%, 370px); }
   .hero .me::before { content: ""; position: absolute; left: 50%; top: 5%; width: 118%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #5b2f6b; }
   .hero .me img { position: relative; display: block; width: 100%; height: auto; }
@@ -312,11 +319,12 @@
   <header class="hero">
     <div class="in">
       <div class="txt">
-        <div class="kick">What’s Blocking My Union? A free healing quiz from Luana</div>
+        <div class="kick">What’s Blocking My Union? A free healing quiz from Luana, psychic medium</div>
         <div class="hand">It’s 2 AM. You’re still awake, asking…</div>
         <h1>“What am I doing wrong?”</h1>
-        <p>Nothing, beautiful soul. I blamed myself too. I want to show you my story, and then help you find the one belief that may be keeping love just out of reach.</p>
+        <p>Nothing, beautiful soul. I’ve lived this question. And since 2019 I’ve given more than 4,000 readings, mostly for women trying to make sense of love. Let me show you what I’ve learned from both.</p>
         <a class="btn" href="#story">Open my story</a>
+        <a class="alt" href="#reading">Or ask me for a reading</a>
       </div>
       <div class="me"><img src="luana-cards.webp" width="644" height="1000" alt="Luana holding two tarot decks"></div>
     </div>
@@ -346,11 +354,11 @@
 
 <style>
   .album { padding: 56px 0 50px; overflow: hidden; }
-  .album .bar2 { max-width: 1060px; margin: 0 auto; padding: 0 22px; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  .album .bar2 { max-width: 1060px; margin: 0 auto; padding: 0 22px; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; } .album h2 { max-width: 22ch; }
   .turn { display: flex; gap: 8px; align-items: center; font-size: 15px; }
   .turn button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--plum); background: none; color: var(--plum); font-size: 20px; cursor: pointer; }
   .turn button:disabled { opacity: .3; cursor: default; }
-  .pages { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 14px; }
+  .pages { position: relative; display: flex; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 14px; }
   .pages::-webkit-scrollbar { display: none; }
   .page { flex: 0 0 100%; width: 100%; min-width: 0; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; padding: 22px 22px 30px; }
   .page .sp { max-width: 960px; margin: 0 auto; display: grid; gap: 30px; align-items: center; }
@@ -368,12 +376,17 @@
   .pola .b small { font-size: 14px; }
   .pola[aria-expanded="true"] .b { visibility: visible; opacity: 1; z-index: 2; }
   .page h3 { font-size: clamp(27px, 5vw, 36px); line-height: 1.15; color: var(--plum); }
+  .seen { background: #f6e7c6; padding: 14px 18px 16px; border-radius: 4px; font-size: 17px; }
+  .seen b { display: block; color: #6b4709; font-size: 15px; }
+  .certs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 0; }
+  .certs img { width: 100%; height: auto; display: block; background: #fff; box-shadow: 0 4px 12px rgba(42,18,51,.2); }
+  .certs span { display: block; font-size: 14px; line-height: 1.25; padding-top: 6px; }
   .page .tx { display: flex; flex-direction: column; gap: 14px; font-size: 18px; }
 </style>
   <section class="album" id="story" aria-label="My story, a photo album">
     <div class="bar2">
-      <div><h2>My story, page by page</h2><p style="margin-top:6px">Tap a photo to read the secret on the back.</p></div>
-      <div class="turn"><button type="button" id="pPrev" aria-label="Previous page">←</button><span id="pNum">Page 1 of 5</span><button type="button" id="pNext" aria-label="Next page">→</button></div>
+      <div><h2>My story, and what 4,000 readings taught me</h2><p style="margin-top:6px">Tap a photo to read the secret on the back.</p></div>
+      <div class="turn"><button type="button" id="pPrev" aria-label="Previous page">←</button><span id="pNum">Page 1 of 7</span><button type="button" id="pNext" aria-label="Next page">→</button></div>
     </div>
     <div class="pages" id="pages" tabindex="0" aria-label="Album pages"></div>
   </section>
@@ -393,10 +406,32 @@
   #begin h2 { color: #fff; } #begin .btn { background: #e3c27f; color: #2a1233; }
   #begin .link-btn { color: #e3c27f !important; min-height: 44px; }
 </style>
+<style>
+  .rd { background: #5b2f6b; color: #f7ecf5; overflow: hidden; }
+  .rd .in { max-width: 1060px; margin: 0 auto; padding: 50px 22px 0; display: grid; gap: 24px; }
+  .rd h2 { color: #fff; } .rd p { max-width: 50ch; font-size: 18px; margin-top: 12px; }
+  .rd .btn { background: #e3c27f; color: #2a1233; margin-top: 22px; }
+  .rd .small { font-size: 16px; color: #ead9ea; } .rd .small a { color: #f0d79f; }
+  .rd img { width: min(82%, 310px); height: auto; display: block; margin: 0 auto; align-self: end; }
+  @media (min-width: 760px) { .rd .in { grid-template-columns: 1fr 330px; gap: 40px; padding-top: 40px; } .rd .t { padding: 20px 0 50px; } .rd img { width: 100%; } }
+</style>
+  <section class="rd" id="reading">
+    <div class="in">
+      <div class="t">
+        <h2>Would you rather just ask me?</h2>
+        <p>If there’s one question sitting on your heart, you can bring it to me in a First Light Reading. I tune in and write back what comes through for you. I only need first names, so you can feel for yourself if it’s true.</p>
+        <p>CA$55, the rate for my free guide readers (reg. CA$99).</p>
+        <a class="btn" href="https://stan.store/LuanaSpirits/p/the-first-light-reading" target="_blank" rel="noopener">Book my First Light Reading</a>
+        <p class="small">Some women stay with me after that first reading, month by month. That’s my <a href="https://readings.luanaspirits.com/membership/" target="_blank" rel="noopener">Soul Path Membership</a>.</p>
+      </div>
+      <img src="luana-smile.webp" width="716" height="900" alt="Luana smiling">
+    </div>
+  </section>
+
   <section class="giftband">
     <div class="in">
       <div>
-        <h2>Now let’s find yours</h2>
+        <h2>Or start free, and find your block</h2>
         <p style="margin-top:10px;font-size:18px;max-width:50ch">I made this quiz from everything I’ve seen in my readings, and everything that truly helped me. It takes about 5 minutes, and it’s free.</p>
         <ul>
           <li>The one belief that’s standing in the way of love, and where it may have come from</li>
@@ -462,26 +497,40 @@ var WELCOME = { audio: '', yt: '' };
 var STORY_Q = '';
 var NIGHT = [
   ['“When will it finally happen?”', 'I used to do so many tarot readings in one day, looking for the answer. It wasn’t love making me check. It was panic.', 'You’re not silly for wanting to know.'],
-  ['“What’s wrong with me?”', 'Nothing is. For a long time I thought I had to fix myself before I could be loved. I tried to be perfectly healed.', 'I didn’t have to be perfect, and neither do you.'],
+  ['“What’s wrong with me?”', 'Nothing is. I tried to be perfectly healed first too. But after 4,000+ readings, I can tell you the couples who made it weren’t the most healed ones.', 'They let themselves be loved while they were still healing.'],
   ['“Why do I feel so stuck?”', 'I was so scared of making the wrong choice that I made no choice at all. That went on for years.', 'Stuck isn’t lazy. It’s your heart trying to stay safe.'],
   ['“Why do I push love away?”', 'I did this too. My husband was the one who lovingly pointed it out. Letting someone take care of me was so new.', 'You can learn to let love in, a little at a time.']
 ];
 var ALBUM = [
   { img: 'luana-story.jpg', cut: true, alt: 'Luana looking off to the side, thinking', cap: 'born logical, believe it or not', h: 'I thought love was something you earn',
     p: ['Growing up, I had a rule in my head. If I’m smart enough, if I get 100% on this test, and this one, maybe then I’ll be lovable.', 'So I did the same thing with love. I tried to heal every last part of me first, so I’d finally be ready.'],
+    r: 'So many women tell themselves they’ll be ready once they’ve healed “a little more.” That finish line keeps moving.',
     s: 'I’m still not fully healed. I’m married to my person anyway.' },
   { img: 'luana-heart.jpg', cut: true, alt: 'Luana with her eyes closed and a hand on her heart', cap: 'learning to feel it all', h: 'Then came the hard years',
     p: ['I overthought everything. I shut down. There were moments when it felt impossible to keep going.', 'If you’re in that part right now, I see you. It’s one chapter. It isn’t your whole story.'],
+    r: 'Women who feel everything deeply often go numb for a while. It isn’t giving up. It’s how the heart protects itself.',
     s: 'Even feeling numb is a feeling. You’re allowed to let it be there.' },
+  { img: 'luana-lovers.jpg', alt: 'Luana holding up The Lovers tarot card', cap: 'The Lovers. of course.', h: 'A psychic told me he was coming',
+    p: ['More than a year before I met my husband, one of my psychic mentors told me about him.', 'I know how that sounds. I’m the logical one, remember?'],
+    rl: 'How I read', r: 'I only ask for first names. I don’t want your backstory, because I want you to feel for yourself whether it’s true.',
+    s: 'I’ve paid a lot of healers and guides over the years. Some helped. Some didn’t. I know what it’s like on your side of the reading.' },
   { img: 'couple-park.jpg', alt: 'Luana and her husband smiling together in a sunny park', cap: 'my person and me', h: 'When I met my husband, it felt different',
-    p: ['There was love. There was safety. And things really moved, in real life, not just in my dreams.', 'He would say, “I want to know how you feel.” Nobody had shown me love like that before, and letting it in was hard at first.'],
+    p: ['It was peaceful. There was love, and there was safety. And things really moved, in real life.', 'He would say, “I want to know how you feel.” That was so new for me, and letting it in was hard at first.'],
+    r: 'Needing someone was never the danger. The danger was needing someone who couldn’t show up.',
     s: 'He was the first person I ever let myself truly cry in front of.' },
   { img: 'couple-museum.jpg', alt: 'Luana and her husband at a museum', cap: 'we kept choosing each other', h: 'It still wasn’t a fairy tale',
     p: ['We went through a year and eight months of on and off separation, with a border between us.', 'Waiting harder didn’t change it. We both chose it and worked for it. And I learned to receive love, not just give it.'],
+    rl: 'How I read', r: 'A reading shows you how the energy is moving. It never takes your choice away. You’re still the one who decides.',
     s: 'Loving someone shouldn’t feel like a waiting game.' },
-  { img: 'luana-smile.webp', alt: 'Luana smiling', cap: 'hi, it’s me, today', h: 'Today I’m married, and I read for women like you',
-    p: ['Since 2019, I’ve done more than 4,000 readings. The same five blocks come up again and again. I’ve lived some of them myself.', 'You don’t have to fix all of you. You start with the one that’s loudest.'],
-    s: 'The couples who made it weren’t the most healed. They let themselves be loved while they were still healing.' }
+  { img: 'luana-crystal.jpg', cut: true, alt: 'Luana holding a tall dark crystal in both hands', cap: 'this became my work', h: 'So I learned to do this for other women',
+    p: ['Since 2019, I’ve given more than 4,000 readings on love and soul connections. I also trained in three kinds of energy healing work.'],
+    certs: [['cert-violet-flame.jpg', 'Violet Flame Practitioner'], ['cert-akashic.jpg', 'Akashic Records Healer'], ['cert-energy.jpg', 'Advanced Energy Healing']],
+    r: 'The same five blocks come up again and again. That’s where this quiz comes from.',
+    s: '“I didn’t give her any details other than our first names, and she nailed it.” (from an Etsy review)' },
+  { img: 'luana-flowers.webp', alt: 'Luana holding a bouquet of pink and red flowers', cap: 'hi, it’s me, today', h: 'Today I walk beside women like you',
+    p: ['I’m not here to rescue you. I’m here to be your lighthouse while you steer your own ship home.', 'You don’t have to fix all of you. You start with the one block that’s loudest.'],
+    r: 'Some women come to me for one answer. Some stay, month after month, working through one pattern at a time.',
+    s: 'What you are seeking is always seeking you.' }
 ];
 {
   const $ = i => document.getElementById(i);
@@ -497,7 +546,7 @@ var ALBUM = [
   const P = $('pages');
   P.innerHTML = ALBUM.map((a, i) => `<article class="page"><div class="sp">
     <button type="button" class="pola" aria-expanded="false" style="--r:${[-2, 1.6, -1.4, 2, -1.8][i % 5]}deg"><span class="f"><span class="im${a.cut ? ' cut' : ''}"><img src="${a.img}" alt="${a.alt}"></span><span class="cap">${a.cap}</span><span class="hint">Tap for the secret</span></span><span class="b"><span>${a.s}</span><small>Tap to turn it back</small></span></button>
-    <div class="tx"><h3>${a.h}</h3>${a.p.map(t => `<p>${t}</p>`).join('')}</div></div></article>`).join('');
+    <div class="tx"><h3>${a.h}</h3>${a.p.map(t => `<p>${t}</p>`).join('')}${a.certs ? `<div class="certs">${a.certs.map(c => `<div><img src="${c[0]}" alt="Certificate: ${c[1]}" loading="lazy"><span>${c[1]}</span></div>`).join('')}</div>` : ''}<div class="seen"><b>${a.rl || 'What I see in my readings'}</b>${a.r}</div></div></div></article>`).join('');
   P.querySelectorAll('.pola').forEach(b => b.onclick = () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'));
   let cur = 0, timer;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1000,6 +1049,7 @@ var VOICE = {
         '<div class="card"><span class="label">What it looks like</span><ul class="marks">' + P.looks.slice(0, 4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
         '<div class="card"><span class="label">Why it formed</span><p>' + esc(P.why) + '</p></div>' +
         '<div class="card glow"><span class="label">What I want you to know</span><blockquote class="q">' + esc(V.truth) + '</blockquote><p class="muted" style="font-size:14px">Luana</p></div>' +
+        '<div class="card fl-soft"><span class="label">Want to know how this shows up in your connection?</span><p>I’ve given more than 4,000 readings since 2019, and I can look at what’s underneath ' + esc(P.name.replace('The ', 'your ')) + ' block for you. It’s a written reading, and I only need first names.</p><a class="btn sm" href="' + LINKS.firstLight + '" target="_blank" rel="noopener">Book my First Light Reading, CA$55</a><p class="muted" style="font-size:15px">Or keep going. The free healing is next.</p></div>' +
         '<div class="card"><span class="label">You’re not the only one</span><p class="client">“' + esc(V.client) + '”<small>' + esc(V.clientTag) + '</small></p></div>' +
         '<div class="card"><span class="label">Your union map</span><div class="bars">' +
         R.ranked.concat([CONSCIOUS]).map(function (b, k) {
@@ -1083,7 +1133,8 @@ var VOICE = {
         '<div class="fl-card card glow"><span class="pill solid">Start here</span><h2>The First Light <em>Reading</em></h2><div class="amt">CA$55<small style="display:block;font-size:12px;letter-spacing:1px;opacity:.75">subscriber rate · reg. CA$99</small></div>' +
         '<ul class="marks"><li>A written reading, channelled for you</li><li>Bring your connection, or ' + esc(P.name.replace('The ', 'your ')) + ' block, and I’ll read what’s underneath it</li><li>I’m an evidential reader, so you only need to share first names. Feel for yourself whether it resonates</li></ul>' +
         '<a class="btn" href="' + LINKS.firstLight + '" target="_blank" rel="noopener">Book my First Light Reading</a>' +
-        '<p class="tiny">Love it and want ongoing support? That’s what my <a href="' + LINKS.membership + '" target="_blank" rel="noopener">Soul Path Membership</a> is for.</p></div>' +
+        '</div>' +
+        '<div class="soul"><img src="luana-open.webp" width="947" height="1000" alt="Luana with one hand held out"><div><span class="label">Good to know for later</span><h3>If you ever want me beside you every month</h3><p>One reading gives you an answer. Changing a pattern takes longer. In my Soul Path Membership, we work on it together: one deep reading or energy healing each month, plus live group Q&amp;A calls. From month two, you can choose a private call with me instead.</p><p>There’s no rush. I just want you to know it’s there.</p><a href="' + LINKS.membership + '" target="_blank" rel="noopener">See how Soul Path works</a></div></div>' +
         '<div class="meet"><div class="pic"><img src="' + COUPLE + '" alt="Luana and her husband"></div><div class="copy"><div class="eyebrow">From my journey to yours</div>' +
         '<p>I spent years convinced I had to be perfectly healed before I could receive love. Meeting my husband was the first time I ever let myself truly be vulnerable with someone.</p>' +
         '<p>Union didn’t arrive because I did everything right. It arrived because I learned how to return to love, again and again. Since 2019 I’ve done 4,000+ readings helping women do the same.</p></div></div>' +
