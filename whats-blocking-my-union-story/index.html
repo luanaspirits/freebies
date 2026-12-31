@@ -432,7 +432,7 @@
     <div class="in">
       <div>
         <h2>Or start free, and find your block</h2>
-        <p style="margin-top:10px;font-size:18px;max-width:50ch">I made this quiz from everything I’ve seen in my readings, and everything that truly helped me. It takes about 5 minutes, and it’s free.</p>
+        <p style="margin-top:10px;font-size:18px;max-width:50ch">I made this quiz from everything I’ve seen in my readings, and everything that truly helped me. It takes about 3 minutes, and it’s free.</p>
         <ul>
           <li>The one belief that’s standing in the way of love, and where it may have come from</li>
           <li>A healing audio or video picked for your result</li>
@@ -446,7 +446,7 @@
   <section id="begin">
     <div class="wrap">
       <h2>Take a slow breath</h2>
-      <p style="max-width:44ch">There are 30 short sentences. Go with your first feeling. There are no right answers, and more than one will feel true.</p>
+      <p style="max-width:44ch">There are 18 short sentences. Go with your first feeling. There are no right answers, and more than one will feel true.</p>
       <label for="nm">Your first name (optional)</label>
       <input class="field" id="nm" autocomplete="given-name">
       <button class="btn" id="go" type="button">Begin the quiz</button>
@@ -884,6 +884,10 @@ var BLOCKS = [
   }
 ];
 
+/* STORY TEST: 3 statements per block (18 in all). First one listed is the block's core statement and breaks ties. */
+var KEEP = { time: [1, 3, 4], star: [0, 1, 2], achiever: [0, 2, 3], freeze: [1, 0, 2], protector: [0, 1, 2], conscious: [0, 1, 4] };
+var MAX = 9;
+
 var CONSCIOUS = {
   id: "conscious", icon: "\u{1F315}", color: "#e3c27f",
   name: "The Conscious Lover", core: "Love is safe, mutual, and doesn't require self-abandonment.",
@@ -944,9 +948,10 @@ var VOICE = {
 <script>
 (function () {
   var COUPLE = "couple-park.jpg";
-  var KEY = "wbmu-story-v1";
+  var KEY = "wbmu-story-v2";
   var RATING = ["Not true for me", "Slightly true", "Often true", "Very true, deeply resonates"];
   var ALL = BLOCKS.concat([CONSCIOUS]);
+  ALL.forEach(function (b) { b.statements = KEEP[b.id].map(function (k) { return b.statements[k]; }); });
   var LIVE = /luanaspirits\.com$/.test(location.hostname);
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -955,7 +960,7 @@ var VOICE = {
   function save() { store(KEY, state); }
 
   var Q = [];
-  for (var qi = 0; qi < 5; qi++) ALL.forEach(function (b) { Q.push({ b: b.id, t: b.statements[qi] }); });
+  for (var qi = 0; qi < 3; qi++) ALL.forEach(function (b) { Q.push({ b: b.id, t: b.statements[qi] }); });
 
   var state = { name: '', answers: [], i: 0, step: 0, note: '', unlocked: false };
 
@@ -982,7 +987,7 @@ var VOICE = {
     var q = Q[state.i];
     $('prog').style.width = (state.i / Q.length * 100) + '%';
     $('qnum').textContent = 'Statement ' + (state.i + 1) + ' of ' + Q.length;
-    $('qhint').textContent = state.i === 0 ? ((state.name ? state.name + ', ' : '') + 'answer from your body, not your head.') : (state.i === 15 ? 'Halfway. Keep breathing, you’re doing beautifully.' : '');
+    $('qhint').textContent = state.i === 0 ? ((state.name ? state.name + ', ' : '') + 'answer from your body, not your head.') : (state.i === 9 ? 'Halfway. Keep breathing, you’re doing beautifully.' : '');
     $('qhint').hidden = !$('qhint').textContent;
     $('qtext').textContent = q.t;
     var o = $('opts'); o.innerHTML = '';
@@ -1011,12 +1016,13 @@ var VOICE = {
   function score() {
     var sc = {}; ALL.forEach(function (b) { sc[b.id] = 0; });
     Q.forEach(function (q, k) { sc[q.b] += state.answers[k] || 0; });
-    var ranked = BLOCKS.slice().sort(function (a, b) { return sc[b.id] - sc[a.id]; });
+    function core(id) { for (var k = 0; k < Q.length; k++) if (Q[k].b === id) return state.answers[k] || 0; }
+    var ranked = BLOCKS.slice().sort(function (a, b) { return sc[b.id] - sc[a.id] || core(b.id) - core(a.id); });
     var top = sc[ranked[0].id], cons = sc.conscious, phase = 'awakening';
-    if (cons >= top) phase = 'embodiment'; else if (top - cons <= 4) phase = 'integration';
+    if (cons >= top) phase = 'embodiment'; else if (top - cons <= 2) phase = 'integration';
     return { sc: sc, ranked: ranked, phase: phase };
   }
-  function intensity(n) { return n >= 11 ? 'Deeply rooted right now' : n >= 6 ? 'Active' : 'Gently present'; }
+  function intensity(n) { return n >= 7 ? 'Deeply rooted right now' : n >= 4 ? 'Active' : 'Gently present'; }
 
   /* ---------- the step-by-step results flow ---------- */
   var LABELS = ['Your result', 'Listen', 'Reflect', 'Send to Luana', 'Tapping', 'Your letter', 'Your next step'];
@@ -1054,7 +1060,7 @@ var VOICE = {
         '<div class="card"><span class="label">Your union map</span><div class="bars">' +
         R.ranked.concat([CONSCIOUS]).map(function (b, k) {
           var tag = k === 0 ? '<span class="tag">Primary</span>' : k === 1 ? '<span class="tag">Secondary</span>' : b.id === 'conscious' ? '<span class="tag">Healed self</span>' : '';
-          return '<div class="bar-row' + (k === 0 ? ' first' : '') + '"><span class="nm">' + b.icon + ' ' + b.name + ' ' + tag + '</span><span class="sc">' + R.sc[b.id] + '/15</span><span class="track"><i data-w="' + (R.sc[b.id] / 15 * 100) + '" style="background:' + b.color + '"></i></span></div>';
+          return '<div class="bar-row' + (k === 0 ? ' first' : '') + '"><span class="nm">' + b.icon + ' ' + b.name + ' ' + tag + '</span><span class="sc">' + R.sc[b.id] + '/' + MAX + '</span><span class="track"><i data-w="' + (R.sc[b.id] / MAX * 100) + '" style="background:' + b.color + '"></i></span></div>';
         }).join('') + '</div><p class="muted" style="font-size:15px">Healing phase: <b>' + PHASES[R.phase].name + '</b>. ' + esc(PHASES[R.phase].desc) + '</p></div>' +
         nextBtn('Begin your healing →', 1, 'Next: a healing transmission made for ' + P.name.replace('The ', 'the '));
     }
@@ -1254,14 +1260,14 @@ var VOICE = {
       err.textContent = '';
       state.name = name; state.note = fT.value.trim();
       var tag = g.value === NEXT[1] ? 'HOT: wants 1:1' : g.value === NEXT[0] ? 'WARM: wants a reading' : 'NURTURE';
-      var map = R.ranked.concat([CONSCIOUS]).map(function (b) { return b.name + ': ' + R.sc[b.id] + '/15'; }).join('\n');
+      var map = R.ranked.concat([CONSCIOUS]).map(function (b) { return b.name + ': ' + R.sc[b.id] + '/' + MAX; }).join('\n');
       var payload = {
         _subject: 'Union Block Quiz | ' + tag + ' | ' + P.name + ' | ' + name + ' | STORY TEST',
         _replyto: email, _template: 'box', _captcha: 'false',
         _autoresponse: 'Hi ' + name + '! Thank you so much for taking my What’s Blocking My Union quiz and sending me your result. 💜\n\nYour primary block: ' + P.name + '\n“' + P.core + '”\nYour secondary pattern: ' + S.name + '\n\nYour affirmation: ' + P.affirmation + '\n\nYour healing kit is unlocked here, on the device you used: ' + location.href.split('#')[0] + '\n\nI’ll personally read your message and reply soon. And if you’d like me to read what’s underneath ' + P.name.replace('The ', 'your ') + ' block in your own connection, my First Light Reading is where most women start: ' + LINKS.firstLight + '\n\nWith so much love,\nLuana 💜',
         'LEAD TEMPERATURE': tag, 'NAME': name, 'EMAIL': email, 'SOCIAL HANDLE': fS.value.trim() || '(not given)',
-        'PRIMARY BLOCK': P.name + ' (' + R.sc[P.id] + '/15)', 'SECONDARY': S.name, 'PHASE': PHASES[R.phase].name,
-        'WHAT CAME THROUGH': state.note || '(left blank)', 'WANTS NEXT': g.value, 'PAGE VERSION': 'Story test', '2 AM QUESTION': STORY_Q || state.night || '(not picked)', 'FULL MAP': map
+        'PRIMARY BLOCK': P.name + ' (' + R.sc[P.id] + '/' + MAX + ')', 'SECONDARY': S.name, 'PHASE': PHASES[R.phase].name,
+        'WHAT CAME THROUGH': state.note || '(left blank)', 'WANTS NEXT': g.value, 'PAGE VERSION': 'Story test, 18 questions, scores out of 9', '2 AM QUESTION': STORY_Q || state.night || '(not picked)', 'FULL MAP': map
       };
       btn.disabled = true; btn.firstChild.textContent = 'Sending...';
       sendLead(payload)
